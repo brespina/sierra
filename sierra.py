@@ -16,6 +16,7 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
+from studybot.cogs.daily import DailyCog
 from studybot.cogs.problems import Problems
 from studybot.cogs.study import StudyCog
 from studybot.daily import Daily
@@ -61,6 +62,7 @@ class SierraBot(commands.Bot):
     async def add_features(self):
         await self.add_cog(Problems(self))
         await self.add_cog(StudyCog(self))
+        await self.add_cog(DailyCog(self))
 
     async def setup_hook(self):
         # runs once at startup, unlike on_ready which repeats on reconnects

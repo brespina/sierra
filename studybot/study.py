@@ -92,7 +92,8 @@ def _zone(name: str) -> ZoneInfo:
     try:
         return ZoneInfo(name)
     # OSError: the name is a directory or otherwise not a readable zone file
-    except (ZoneInfoNotFoundError, ValueError, OSError) as error:
+    # RecursionError: a long name full of slashes
+    except (ZoneInfoNotFoundError, ValueError, OSError, RecursionError) as error:
         raise ValueError(f"unknown timezone: {name!r}") from error
 
 

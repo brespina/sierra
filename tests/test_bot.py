@@ -1,16 +1,20 @@
 import asyncio
 import random
+import re
 import sqlite3
 from datetime import datetime, time, timedelta, timezone
 from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock
 
 import discord
+import pytest
 from discord import app_commands
+from discord.ext import tasks
 
 from sierra import create_bot, open_database
+from studybot.cogs.problems import build_embed
 from studybot.cogs.study import ExplainButton
-from studybot.problems import ProblemBank
+from studybot.problems import Problem, ProblemBank
 from studybot.study import Result
 
 MEMBER, SERVER, CHANNEL, THREAD = 7, 1, 10, 999
@@ -419,3 +423,353 @@ def test_timezone_autocomplete_filters_and_caps():
     assert len(everything) == 25
     assert [c.value for c in everything] == sorted(c.value for c in everything)
     assert [c.value for c in london] == ["Europe/London"]
+
+
+NOON = datetime(2026, 1, 10, 12, tzinfo=timezone.utc)
+REQUIRED = (
+    "view_channel",
+    "send_messages",
+    "embed_links",
+    "create_public_threads",
+    "send_messages_in_threads",
+)
+
+
+def daily_cog():
+    bot = make_bot()
+    asyncio.run(bot.add_features())
+    return bot.get_cog("DailyCog")
+
+
+def text_channel(*missing):
+    """A channel where the bot has every required permission except those named."""
+    channel = MagicMock(id=CHANNEL, mention=f"<#{CHANNEL}>")
+    granted = {name: name not in missing for name in REQUIRED}
+    channel.permissions_for.return_value = discord.Permissions(**granted)
+    return channel
+
+
+def test_daily_commands_are_registered_for_servers_only():
+    bot = make_bot()
+    asyncio.run(bot.add_features())
+
+    found = {c.name: c.to_dict(bot.tree) for c in bot.tree.get_commands()}
+    assert {"setup", "daily"} <= set(found)
+    assert found["setup"]["dm_permission"] is False
+    assert found["daily"]["dm_permission"] is False
+    manage = discord.Permissions(manage_guild=True).value
+    assert found["setup"]["default_member_permissions"] == manage
+    assert found["daily"]["default_member_permissions"] is None
+    options = {o["name"]: o for o in found["setup"]["options"]}
+    assert list(options) == ["channel", "time", "timezone"]
+    assert options["channel"]["channel_types"] == [0, 5]  # text and announcement
+    assert options["timezone"]["autocomplete"] is True
+
+
+def test_setup_saves_the_settings():
+    cog = daily_cog()
+    channel = text_channel()
+
+    interaction = run(cog.setup_daily, cog, channel, "23:59", "Asia/Tokyo")
+
+    text = reply(interaction)
+    assert f"<#{CHANNEL}>" in text and "23:59" in text and "Asia/Tokyo" in text
+    channel.permissions_for.assert_called_once_with(interaction.guild.me)
+    assert cog.daily.server_timezone(SERVER) == "Asia/Tokyo"
+    # 23:59 in Tokyo is 14:59 UTC
+    assert cog.daily.pending(NOON.replace(hour=14, minute=58)) == []
+    [item] = cog.daily.pending(NOON.replace(hour=14, minute=59))
+    assert (item.server_id, item.channel_id) == (SERVER, CHANNEL)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "9am",
+        "25:00",
+        "24:00",
+        "9:00",
+        "09:60",
+        "0900",
+        "09:00:00",
+        " 09:00",
+        "09:00\n",
+        "٠٩:00",  # digits, but not ASCII ones
+        pytest.param("9" * 3000, id="long"),
+    ],
+)
+def test_setup_rejects_a_bad_time(text):
+    cog = daily_cog()
+
+    answer = reply(run(cog.setup_daily, cog, text_channel(), text, "UTC"))
+
+    assert "HH:MM" in answer
+    assert len(answer) <= 2000
+    assert cog.daily.server_timezone(SERVER) is None
+
+
+@pytest.mark.parametrize(
+    "zone", ["Mars/Base", pytest.param("Mars/Base" * 500, id="long-slashes")]
+)
+def test_setup_rejects_an_unknown_timezone(zone):
+    cog = daily_cog()
+
+    answer = reply(run(cog.setup_daily, cog, text_channel(), "09:00", zone))
+
+    assert "Unknown timezone" in answer
+    assert len(answer) <= 2000
+    assert cog.daily.server_timezone(SERVER) is None
+
+
+@pytest.mark.parametrize("name", REQUIRED)
+def test_setup_names_a_missing_permission(name):
+    cog = daily_cog()
+
+    answer = reply(run(cog.setup_daily, cog, text_channel(name), "09:00", "UTC"))
+
+    # whole words: send_messages is also the start of send_messages_in_threads
+    assert set(re.findall(r"\w+", answer)) & set(REQUIRED) == {name}
+    assert cog.daily.server_timezone(SERVER) is None
+
+
+def test_setup_names_every_missing_permission():
+    cog = daily_cog()
+    channel = text_channel(*REQUIRED)
+
+    answer = reply(run(cog.setup_daily, cog, channel, "09:00", "UTC"))
+
+    assert all(name in answer for name in REQUIRED)
+    assert cog.daily.server_timezone(SERVER) is None
+
+
+def test_setup_timezone_autocomplete():
+    cog = daily_cog()
+
+    found = asyncio.run(
+        cog.setup_timezone_autocomplete(fake_interaction(), "europe/lon")
+    )
+
+    assert [c.value for c in found] == ["Europe/London"]
+
+
+def test_daily_before_setup():
+    cog = daily_cog()
+
+    assert "/setup" in reply(run(cog.show_daily, cog))
+
+
+def test_daily_before_the_first_post():
+    cog = daily_cog()
+    cog.daily.configure(SERVER, CHANNEL, time(0, 0), "UTC")
+
+    interaction = run(cog.show_daily, cog)
+
+    text = interaction.response.send_message.await_args.args[0]
+    assert "No daily problem has been posted yet" in text
+    assert "Next post: <t:" in text
+    assert "https://" not in text
+    assert cog.daily.latest(SERVER) is None
+
+
+def test_daily_shows_the_latest_problem_and_the_next_post():
+    cog = daily_cog()
+    number = post_daily(cog)
+    posted = cog.daily.latest(SERVER).day
+    tomorrow = datetime.combine(posted + timedelta(days=1), time(0), timezone.utc)
+
+    interaction = run(cog.show_daily, cog)
+
+    text = interaction.response.send_message.await_args.args[0]
+    assert f"{number}. {cog.bot.bank.find(number).title}" in text
+    assert f"https://discord.com/channels/{SERVER}/{THREAD}" in text
+    assert discord.utils.format_dt(tomorrow) in text
+
+
+def posting_cog(*servers):
+    """A cog with a channel for each server, all due at NOON.
+
+    Server n posts in channel 10n, and its message gets ID 100n.
+    """
+    cog = daily_cog()
+    channels = {}
+    for server in servers:
+        cog.daily.configure(server, 10 * server, time(9, 0), "UTC")
+        message = MagicMock(id=100 * server, create_thread=AsyncMock())
+        channels[10 * server] = MagicMock(
+            id=10 * server, send=AsyncMock(return_value=message)
+        )
+    cog.bot.get_channel = MagicMock(side_effect=channels.get)
+    cog.bot.fetch_channel = AsyncMock(side_effect=refusal())
+    return cog, channels
+
+
+def sent_message(channel):
+    return channel.send.return_value
+
+
+def pending_servers(cog):
+    return [item.server_id for item in cog.daily.pending(NOON)]
+
+
+def test_post_due_sends_marks_posted_and_starts_a_thread():
+    cog, channels = posting_cog(1)
+    [item] = cog.daily.pending(NOON)
+    problem = cog.bot.bank.find(item.problem)
+
+    asyncio.run(cog.post_due(NOON))
+
+    channels[10].send.assert_awaited_once()
+    embed = channels[10].send.await_args.kwargs["embed"]
+    assert embed.to_dict() == build_embed(problem).to_dict()
+    latest = cog.daily.latest(1)
+    assert latest.problem == item.problem
+    assert (latest.channel_id, latest.message_id) == (10, 100)
+    sent_message(channels[10]).create_thread.assert_awaited_once_with(
+        name=f"Daily: {problem.title}"
+    )
+    asyncio.run(cog.post_due(NOON))
+    channels[10].send.assert_awaited_once()
+
+
+def test_thread_name_is_cut_to_100_characters():
+    cog, channels = posting_cog(1)
+    long = Problem(1, "x" * 200, "x", "algorithms", 1, False)
+    cog.bot.bank.find = MagicMock(return_value=long)
+
+    asyncio.run(cog.post_due(NOON))
+
+    sent_message(channels[10]).create_thread.assert_awaited_once_with(
+        name="Daily: " + "x" * 93
+    )
+
+
+def test_uncached_daily_channel_is_fetched():
+    cog, channels = posting_cog(1)
+    cog.bot.get_channel = MagicMock(return_value=None)
+    cog.bot.fetch_channel = AsyncMock(return_value=channels[10])
+
+    asyncio.run(cog.post_due(NOON))
+
+    cog.bot.fetch_channel.assert_awaited_once_with(10)
+    assert cog.daily.latest(1).message_id == 100
+
+
+@pytest.mark.parametrize("error", [refusal(), RuntimeError("boom")])
+def test_failed_send_stays_pending_and_other_servers_still_post(error, caplog):
+    cog, channels = posting_cog(1, 2)
+    channels[10].send.side_effect = error
+
+    asyncio.run(cog.post_due(NOON))
+
+    assert cog.daily.latest(1) is None
+    assert cog.daily.latest(2).message_id == 200
+    assert pending_servers(cog) == [1]
+    assert "server 1" in caplog.text
+    sent_message(channels[10]).create_thread.assert_not_awaited()
+
+    channels[10].send.side_effect = None
+    asyncio.run(cog.post_due(NOON))
+
+    assert cog.daily.latest(1).message_id == 100
+    channels[20].send.assert_awaited_once()
+
+
+def test_missing_channel_stays_pending_and_other_servers_still_post():
+    cog, channels = posting_cog(1, 2)
+    del channels[10]
+
+    asyncio.run(cog.post_due(NOON))
+
+    cog.bot.fetch_channel.assert_awaited_once_with(10)
+    assert pending_servers(cog) == [1]
+    assert cog.daily.latest(2).message_id == 200
+
+
+def test_thread_failure_leaves_the_day_posted(caplog):
+    cog, channels = posting_cog(1, 2)
+    sent_message(channels[10]).create_thread.side_effect = refusal()
+
+    asyncio.run(cog.post_due(NOON))
+    asyncio.run(cog.post_due(NOON))
+
+    assert cog.daily.latest(1).message_id == 100
+    assert cog.daily.latest(2).message_id == 200
+    channels[10].send.assert_awaited_once()
+    assert "server 1" in caplog.text
+
+
+def test_day_is_marked_posted_between_the_send_and_the_thread():
+    cog, channels = posting_cog(1)
+    message = sent_message(channels[10])
+    seen = []
+
+    async def send(**options):
+        seen.append(cog.daily.latest(1))
+        return message
+
+    async def create_thread(**options):
+        seen.append(cog.daily.latest(1).message_id)
+
+    channels[10].send.side_effect = send
+    message.create_thread.side_effect = create_thread
+
+    asyncio.run(cog.post_due(NOON))
+
+    assert seen == [None, 100]
+
+
+def test_timer_is_not_started_unless_asked():
+    cog = daily_cog()
+
+    assert not cog.post_loop.is_running()
+
+
+def test_timer_starts_on_load_and_is_cancelled_on_unload(monkeypatch):
+    start, cancel = MagicMock(), MagicMock()
+    # patched on the class, so no real task can be created
+    monkeypatch.setattr(tasks.Loop, "start", start)
+    monkeypatch.setattr(tasks.Loop, "cancel", cancel)
+    db = sqlite3.connect(":memory:", isolation_level=None)
+    bank = ProblemBank.load(Path("question_bank"))
+    bot = create_bot(db, bank, random.Random(0), start_timer=True)
+
+    async def flow():
+        await bot.add_features()
+        start.assert_called_once_with()
+        cancel.assert_not_called()
+        await bot.remove_cog("DailyCog")
+
+    asyncio.run(flow())
+    cancel.assert_called_once_with()
+
+
+def test_timer_runs_every_minute_with_the_current_utc_time():
+    cog = daily_cog()
+    cog.post_due = AsyncMock()
+    before = datetime.now(timezone.utc)
+
+    asyncio.run(cog.post_loop())
+
+    assert cog.post_loop.minutes == 1
+    [now] = cog.post_due.await_args.args
+    assert now.utcoffset() == timedelta(0)
+    assert before <= now <= datetime.now(timezone.utc)
+
+
+def test_timer_survives_a_failed_run(caplog):
+    cog = daily_cog()
+    cog.post_due = AsyncMock(side_effect=RuntimeError("database is gone"))
+
+    asyncio.run(cog.post_loop())  # an escaping error would stop the loop for good
+
+    assert "database is gone" in caplog.text
+
+
+def test_timer_waits_until_the_bot_is_ready():
+    cog = daily_cog()
+    cog.bot.wait_until_ready = AsyncMock()
+
+    # the hook discord.py runs ahead of the first iteration
+    asyncio.run(cog.post_loop._before_loop(cog))
+
+    cog.bot.wait_until_ready.assert_awaited_once_with()

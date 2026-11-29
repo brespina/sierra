@@ -3,6 +3,7 @@
 Every `now` is an aware UTC datetime supplied by the caller.
 """
 
+import logging
 import random
 import sqlite3
 from dataclasses import dataclass
@@ -28,12 +29,15 @@ CREATE TABLE IF NOT EXISTS daily_posts (
 );
 """
 
+log = logging.getLogger(__name__)
+
 
 def _zone(name: str) -> ZoneInfo:
     try:
         return ZoneInfo(name)
     # OSError: the name is a directory or otherwise not a readable zone file
-    except (ZoneInfoNotFoundError, ValueError, OSError) as error:
+    # RecursionError: a long name full of slashes
+    except (ZoneInfoNotFoundError, ValueError, OSError, RecursionError) as error:
         raise ValueError(f"unknown timezone: {name!r}") from error
 
 
@@ -97,7 +101,11 @@ class Daily:
         ).fetchall()
         found = []
         for server_id, channel_id, post_time, tz in rows:
-            local = now.astimezone(_zone(tz))
+            try:
+                local = now.astimezone(_zone(tz))
+            except ValueError as error:  # it resolved when it was configured
+                log.error("No daily problem for server %s: %s", server_id, error)
+                continue
             newest = self._newest_posted_day(server_id)
             if not _is_due(local, time.fromisoformat(post_time), newest):
                 continue

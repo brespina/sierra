@@ -225,8 +225,7 @@ class StudyCog(commands.Cog):
     @app_commands.command(name="timezone", description="Set your timezone")
     @app_commands.describe(zone="A timezone name, such as Europe/London")
     async def set_timezone(self, interaction: discord.Interaction, zone: str):
-        # checked here because ZoneInfo, which set_timezone relies on, raises
-        # RecursionError rather than rejecting a long name full of slashes
+        # only the names that autocomplete offers
         if zone in available_timezones():
             self.study.set_timezone(interaction.user.id, zone)
             text = f"Your timezone is now {zone}."

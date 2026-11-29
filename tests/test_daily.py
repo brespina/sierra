@@ -1,7 +1,7 @@
 import random
 import sqlite3
 from datetime import date, datetime, time, timedelta, timezone
-from zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import pytest
 
@@ -241,7 +241,16 @@ def test_next_post_in_repeated_hour_is_ahead(daily, now):
 
 
 # "Europe" is a directory in the timezone data, which fails differently by platform
-@pytest.mark.parametrize("name", ["Mars/Base", "../etc", "", "Europe"])
+@pytest.mark.parametrize(
+    "name",
+    [
+        "Mars/Base",
+        "../etc",
+        "",
+        "Europe",
+        pytest.param("Mars/Base" * 500, id="long-slashes"),  # recurses in ZoneInfo
+    ],
+)
 def test_bad_timezone(daily, name):
     with pytest.raises(ValueError):
         daily.configure(S, C, NINE, name)
@@ -252,6 +261,22 @@ def test_bad_timezone(daily, name):
     assert daily.server_timezone(S) == "Pacific/Auckland"
     [item] = daily.pending(utc(1, 9, 21))
     assert item.channel_id == C
+
+
+def test_unresolvable_zone_skips_only_that_server(daily, monkeypatch, caplog):
+    daily.configure(S, C, NINE, "Europe/London")
+    daily.configure(S + 1, C + 1, NINE, "UTC")
+
+    def resolve(name):  # as if the timezone data had lost the first zone
+        if name == "Europe/London":
+            raise ZoneInfoNotFoundError(name)
+        return ZoneInfo(name)
+
+    monkeypatch.setattr("studybot.daily.ZoneInfo", resolve)
+
+    assert [item.server_id for item in daily.pending(at(0, 9))] == [S + 1]
+    assert f"server {S}" in caplog.text
+    assert "Europe/London" in caplog.text
 
 
 def test_unconfigured_server(daily):

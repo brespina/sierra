@@ -150,7 +150,13 @@ def test_timezone_set_before_first_record_wins(study):
 
 
 # "Europe" is a directory in the timezone data, which fails differently by platform
-BAD_ZONES = ["Mars/Base", "../etc", "", "Europe"]
+BAD_ZONES = [
+    "Mars/Base",
+    "../etc",
+    "",
+    "Europe",
+    pytest.param("Mars/Base" * 500, id="long-slashes"),  # recurses in ZoneInfo
+]
 
 
 @pytest.mark.parametrize("name", BAD_ZONES)
