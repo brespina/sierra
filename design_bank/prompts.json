@@ -2,7 +2,7 @@
   {
     "id": "url-shortener",
     "title": "URL shortener",
-    "brief": "Design a service that turns long URLs into short links and redirects visitors to the original URL. Assume 100 million new links per month, 100 redirects for every link created, and links kept for 5 years.",
+    "brief": "Design a service that turns long URLs into short links and redirects visitors to the original URL. Assume 100 million new links per month, 100 redirects for every link created, and links kept for 5 years. Assume about 500 bytes stored per link.",
     "checklist": [
       {"category": "requirements", "text": "Asked whether custom aliases and link expiry are needed"},
       {"category": "requirements", "text": "Stated that redirects must be fast and must never go to the wrong URL"},
@@ -25,7 +25,7 @@
   {
     "id": "rate-limiter",
     "title": "Rate limiter",
-    "brief": "Design a rate limiter for a public API, enforced at the API gateway. Limits are rules such as 100 requests per minute per API key. Assume 1 million active API keys and a peak of 50,000 requests per second spread across 20 gateway nodes.",
+    "brief": "Design a rate limiter for a public API, enforced at the API gateway. Limits are rules such as 100 requests per minute per API key. Assume 1 million active API keys and a peak of 50,000 requests per second spread across 20 gateway nodes. Assume about 100 bytes of counter state per key.",
     "checklist": [
       {"category": "requirements", "text": "Asked what is limited: API key, user, IP address, endpoint, or a mix"},
       {"category": "requirements", "text": "Stated what a limited client gets: HTTP 429 with a Retry-After header"},
@@ -47,7 +47,7 @@
   {
     "id": "chat-app",
     "title": "Chat app",
-    "brief": "Design a chat app with one-to-one chats and group chats of up to 100 members. Messages are delivered live to online users and synced to all of a user's devices. Assume 50 million daily active users who each send 40 messages a day, an average message of 100 bytes, and a peak of 10 million users connected at once.",
+    "brief": "Design a chat app with one-to-one chats and group chats of up to 100 members. Messages are delivered live to online users and synced to all of a user's devices. Assume 50 million daily active users who each send 40 messages a day, an average message of 100 bytes, and a peak of 10 million users connected at once. Assume one connection server holds about 100,000 open connections.",
     "checklist": [
       {"category": "requirements", "text": "Confirmed one-to-one and group chat, with groups capped at 100 members"},
       {"category": "requirements", "text": "Covered live delivery, offline delivery, and history on every device"},
@@ -69,7 +69,7 @@
   {
     "id": "news-feed",
     "title": "News feed",
-    "brief": "Design the home feed for a social network: each user sees recent posts from the accounts they follow. Assume 300 million daily active users who each open the feed 10 times a day, 100 million new posts a day, an average of 200 followers per account, and some accounts with 50 million followers.",
+    "brief": "Design the home feed for a social network: each user sees recent posts from the accounts they follow. Assume 300 million daily active users who each open the feed 10 times a day, 100 million new posts a day, an average of 200 followers per account, and some accounts with 50 million followers. Assume each user's cached feed keeps the latest 500 post ids, at 8 bytes per id.",
     "checklist": [
       {"category": "requirements", "text": "Confirmed what the feed shows and its order: by time or ranked"},
       {"category": "requirements", "text": "Set a freshness target, such as new posts showing within seconds"},
@@ -158,7 +158,7 @@
   {
     "id": "ride-matching",
     "title": "Ride matching",
-    "brief": "Design the part of a ride-hailing app that matches riders with nearby drivers and tracks trips live. Assume 1 million drivers online at peak, each sending its location every 4 seconds, and 10 million rides a day.",
+    "brief": "Design the part of a ride-hailing app that matches riders with nearby drivers and tracks trips live. Assume 1 million drivers online at peak, each sending its location every 4 seconds, and 10 million rides a day. Assume about 100 bytes to store one driver's latest location.",
     "checklist": [
       {"category": "requirements", "text": "Covered requesting a ride, matching a nearby driver, and live tracking"},
       {"category": "requirements", "text": "Set a matching target, such as an offer to a driver within seconds"},
@@ -180,7 +180,7 @@
   {
     "id": "web-crawler",
     "title": "Web crawler",
-    "brief": "Design a web crawler that downloads pages for a search index and keeps them fresh. Assume 1 billion pages crawled per month, an average page size of 100 KB, and that every site's robots.txt must be respected.",
+    "brief": "Design a web crawler that downloads pages for a search index and keeps them fresh. Assume 1 billion pages crawled per month, an average page size of 100 KB, and that every site's robots.txt must be respected. Assume the seen-URL check may wrongly report about 1% of new URLs as already seen.",
     "checklist": [
       {"category": "requirements", "text": "Clarified the purpose and which content types are fetched"},
       {"category": "requirements", "text": "Committed to obeying robots.txt and to per-site politeness"},
@@ -208,7 +208,7 @@
       {"category": "requirements", "text": "Set the 100 ms latency target, including the network"},
       {"category": "requirements", "text": "Asked about personalization, languages, and filtering offensive queries"},
       {"category": "scale estimates", "text": "Estimated about 58,000 requests/s from 5 billion requests a day"},
-      {"category": "scale estimates", "text": "Estimated about 3 GB for 100 million queries, small enough for memory"},
+      {"category": "scale estimates", "text": "Estimated 3 GB of raw query text, and a prefix index with top 10s several times that"},
       {"category": "data model and API", "text": "Used a trie or prefix table that stores the top 10 at each prefix"},
       {"category": "data model and API", "text": "Defined a suggest API that takes a prefix and returns a ranked list"},
       {"category": "trade-offs", "text": "Rebuilt suggestions from query logs in batches rather than live"},
@@ -223,7 +223,7 @@
   {
     "id": "key-value-store",
     "title": "Key-value store",
-    "brief": "Design a distributed key-value store that stays available when machines fail. Assume 10 TB of data stored with 3 replicas, values up to 1 MB, 100,000 reads per second, 20,000 writes per second, and about 2 TB of usable disk per node.",
+    "brief": "Design a distributed key-value store that stays available when machines fail. Assume 10 TB of data stored with 3 replicas, values up to 1 MB, 100,000 reads per second, 20,000 writes per second, and about 2 TB of usable disk per node. Assume every write goes to all 3 replicas (N=3) and reads use a quorum of R=2.",
     "checklist": [
       {"category": "requirements", "text": "Defined get, put and delete by key, with values up to 1 MB"},
       {"category": "requirements", "text": "Chose availability or consistency during a network partition, with reasons"},
