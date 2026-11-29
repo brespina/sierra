@@ -7,90 +7,81 @@ __description__: for now, baseline reply bot providing algorithm
                  as i familiarize myself with discord.py API
 """
 
-import discord
-from discord.ext import commands
 import json
+import os
 import random
-# you will need your own bot token
-from sierra_token import get_token
+from pathlib import Path
 
-intents = discord.Intents.default()
-intents.message_content = True
+import discord
+from discord import app_commands
+from discord.ext import commands
 
-bot = commands.Bot(command_prefix="/", intents=intents)
+QUESTION_BANK = Path(__file__).parent / "question_bank"
 
-QUESTION_TOPICS = []
+PROBLEM_SETS = {
+    "algorithms": ("Algorithms Problem Set", "leetcode_algorithms_problems.json"),
+    "database": ("Database Problem Set", "leetcode_database_problems.json"),
+}
 
-# both updated 2025/03/22
-# https://leetcode.com/api/problems/algorithms/
-with open("question_bank/leetcode_algorithms_problems.json", "r") as f:
-    algo_prob_list = json.load(f)
+DIFFICULTIES = {
+    1: ("easy", discord.Color.green()),
+    2: ("medium", discord.Color.orange()),
+    3: ("hard", discord.Color.red()),
+}
 
-# https://leetcode.com/api/problems/database/
-with open("question_bank/leetcode_database_problems.json", "r") as t:
-    db_prob_list = json.load(t)
+PROBLEM_SET_CHOICES = [
+    app_commands.Choice(name="Algorithms", value="algorithms"),
+    app_commands.Choice(name="Database", value="database"),
+]
 
-algo_list = algo_prob_list["stat_status_pairs"]
-db_list = db_prob_list["stat_status_pairs"]
-# hash map to O(1) retrieve question
-db_lookup = {problem["stat"]["frontend_question_id"]: problem for problem in db_list}
-algo_lookup = {
-    problem["stat"]["frontend_question_id"]: problem for problem in algo_list
+DIFFICULTY_CHOICES = [
+    app_commands.Choice(name="Easy", value=1),
+    app_commands.Choice(name="Medium", value=2),
+    app_commands.Choice(name="Hard", value=3),
+]
+
+
+def load_problems(filename: str) -> list[dict]:
+    with open(QUESTION_BANK / filename, "r", encoding="utf-8") as f:
+        return json.load(f)["stat_status_pairs"]
+
+
+# problem set key -> list of problems, and -> {frontend id: problem} for O(1) lookup
+problems_by_set = {key: load_problems(file) for key, (_, file) in PROBLEM_SETS.items()}
+lookup_by_set = {
+    key: {p["stat"]["frontend_question_id"]: p for p in problems}
+    for key, problems in problems_by_set.items()
 }
 
 
-def get_problem_by_id(lookup_dict: dict, n: int):
-    return lookup_dict.get(n, None)
+def filter_problems(
+    problems: list[dict], include_premium: bool, difficulty: int | None
+) -> list[dict]:
+    return [
+        p
+        for p in problems
+        if (include_premium or not p["paid_only"])
+        and (difficulty is None or p["difficulty"]["level"] == difficulty)
+    ]
 
 
-# topics are int values
-def fetch_problems(topic: bool):
-    # user wants db list
-    if topic == 0:
-        return db_list
-    elif topic == 1:
-        return algo_list
-    else:
-        return -1
+def build_embed(problem: dict, problem_set: str) -> discord.Embed:
+    stat = problem["stat"]
+    difficulty_name, color = DIFFICULTIES[problem["difficulty"]["level"]]
+    embed = discord.Embed(
+        title=f"{stat['frontend_question_id']}. {stat['question__title']}",
+        url=f"https://leetcode.com/problems/{stat['question__title_slug']}",
+        color=color,
+    )
+    embed.add_field(name="Problem Set", value=PROBLEM_SETS[problem_set][0], inline=False)
+    embed.add_field(name="Difficulty", value=difficulty_name, inline=False)
+    if problem["paid_only"]:
+        embed.add_field(name="Premium", value="yes", inline=False)
+    return embed
 
 
-def filter_premium(problems):
-    free_problems = []
-    for p in problems:
-        if p["paid_only"] is False:
-            free_problems.append(p)
-
-    return free_problems
-
-
-# later expand this
-def filter_difficulty(problems, difficulty):
-    filtered = []
-    for p in problems:
-        if p["difficulty"]["level"] == difficulty:
-            filtered.append(p)
-
-    return filtered
-
-
-def get_embed_color(question_data):
-    if question_data["difficulty"]["level"] == 3:
-        embed_color = discord.Color.red()
-    elif question_data["difficulty"]["level"] == 2:
-        embed_color = discord.Color.orange()
-    else:
-        embed_color = discord.Color.green()
-
-    return embed_color
-
-
-def format_difficulty(difficulty):
-    if difficulty["level"] == 3:
-        return "hard"
-    elif difficulty["level"] == 2:
-        return "medium"
-    else:
-        return "easy"
+# slash commands don't need the privileged message_content intent
+bot = commands.Bot(command_prefix="!", intents=discord.Intents.default())
 
 
 @bot.event
@@ -103,81 +94,92 @@ async def on_ready():
         print(e)
 
 
-@bot.tree.command(name="get_random_leetcode")
+@bot.tree.command(
+    name="get_random_leetcode", description="Get a random LeetCode problem"
+)
+@app_commands.describe(
+    problem_set="Which problem set to pick from",
+    include_premium="Include premium-only problems",
+    difficulty="Only pick problems of this difficulty (default: any)",
+)
+@app_commands.choices(problem_set=PROBLEM_SET_CHOICES, difficulty=DIFFICULTY_CHOICES)
 async def random_leetcode(
     interaction: discord.Interaction,
-    include_premium: bool,
-    problem_set: bool,
-    difficulty_level: int = 0,
+    problem_set: app_commands.Choice[str],
+    include_premium: bool = False,
+    difficulty: app_commands.Choice[int] | None = None,
 ):
-    # grab random q from my local folder
-    try:
-        problems = fetch_problems(problem_set)
-        if problem_set == 0:
-            embed_string = "Database Problem Set"
-        elif problem_set == 1:
-            embed_string = "Algorithms Problem Set"
-        # if user says no premium, filter only free questions for that user.
-        if include_premium is False:
-            problems = filter_premium(problems)
+    problems = filter_problems(
+        problems_by_set[problem_set.value],
+        include_premium,
+        difficulty.value if difficulty else None,
+    )
+    if not problems:
+        await interaction.response.send_message(
+            "No problems match those filters.", ephemeral=True
+        )
+        return
 
-        if difficulty_level != 0:
-            problems = filter_difficulty(problems, difficulty_level)
-
-        random_problem = random.choice(problems)
-        title = random_problem["stat"]["question__title"]
-        difficulty = random_problem["difficulty"]
-        slug = random_problem["stat"]["question__title_slug"]
-
-        difficulty_formatted = format_difficulty(difficulty)
-
-        problem_url = f"https://leetcode.com/problems/{slug}"
-
-        embed_color = get_embed_color(random_problem)
-
-        embed = discord.Embed(title=title, url=problem_url, color=embed_color)
-        embed.add_field(name="Problem Set: ", value=embed_string, inline=False)
-        embed.add_field(name="Difficulty: ", value=difficulty_formatted, inline=False)
-
-        await interaction.response.send_message(embed=embed)
-
-    except Exception as e:
-        await interaction.response.send_message(f"an error occurred: {str(e)}")
+    problem = random.choice(problems)
+    await interaction.response.send_message(
+        embed=build_embed(problem, problem_set.value)
+    )
 
 
-# Algo prob set is 1 db prob set is 0
-@bot.tree.command(name="get_question_by_id")
+@bot.tree.command(
+    name="get_question_by_id", description="Look up a LeetCode problem by its number"
+)
+@app_commands.describe(
+    problem_number="The problem number shown on LeetCode",
+    problem_set="Which problem set the number belongs to",
+)
+@app_commands.choices(problem_set=PROBLEM_SET_CHOICES)
 async def get_question(
     interaction: discord.Interaction,
     problem_number: int,
-    problem_set: bool,
+    problem_set: app_commands.Choice[str],
 ):
+    problem = lookup_by_set[problem_set.value].get(problem_number)
+    if problem is None:
+        await interaction.response.send_message(
+            f"No problem #{problem_number} in the {problem_set.name} problem set.",
+            ephemeral=True,
+        )
+        return
+
+    await interaction.response.send_message(
+        embed=build_embed(problem, problem_set.value)
+    )
+
+
+@bot.tree.error
+async def on_app_command_error(
+    interaction: discord.Interaction, error: app_commands.AppCommandError
+):
+    print(f"command error: {error!r}")
+    message = "Something went wrong running that command."
+    if interaction.response.is_done():
+        await interaction.followup.send(message, ephemeral=True)
+    else:
+        await interaction.response.send_message(message, ephemeral=True)
+
+
+def get_token() -> str:
     try:
-        # db is 0
-        if problem_set == 0:
-            embed_string = "Database Problem Set"
-            problem = get_problem_by_id(db_lookup, problem_number)
-        # default is algo
-        else:
-            embed_string = "Algorithms Problem Set"
-            problem = get_problem_by_id(algo_lookup, problem_number)
+        from dotenv import load_dotenv
 
-        title = problem["stat"]["question__title"]
-        difficulty = problem["difficulty"]
-        slug = problem["stat"]["question__title_slug"]
+        load_dotenv(Path(__file__).parent / ".env")
+    except ImportError:
+        pass
 
-        difficulty_formatted = format_difficulty(difficulty)
-
-        problem_url = f"https://leetcode.com/problems/{slug}"
-        embed_color = get_embed_color(problem)
-
-        embed = discord.Embed(title=title, url=problem_url, color=embed_color)
-        embed.add_field(name="Problem Set: ", value=embed_string, inline=False)
-        embed.add_field(name="Difficulty: ", value=difficulty_formatted, inline=False)
-
-        await interaction.response.send_message(embed=embed)
-    except Exception as e:
-        await interaction.response.send_message(f"an error occurred: {str(e)}")
+    token = os.environ.get("DISCORD_TOKEN")
+    if not token:
+        raise SystemExit(
+            "DISCORD_TOKEN is not set. Put it in a .env file next to sierra.py "
+            "(see .env.example) or set it as an environment variable."
+        )
+    return token
 
 
-bot.run(get_token())
+if __name__ == "__main__":
+    bot.run(get_token())
