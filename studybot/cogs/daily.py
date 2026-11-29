@@ -114,11 +114,12 @@ class DailyCog(commands.Cog):
         else:
             problem = self.bot.bank.find(latest.problem)
             title = f"{problem.number}. {problem.title}" if problem else latest.problem
-            # a thread shares its starting message's ID, so this opens the thread
-            text = (
-                f"Daily problem for {latest.day.isoformat()}: {title}\n"
-                f"https://discord.com/channels/{server_id}/{latest.message_id}"
+            # links the message, which exists even if its thread was never created
+            link = (
+                f"https://discord.com/channels/{server_id}"
+                f"/{latest.channel_id}/{latest.message_id}"
             )
+            text = f"Daily problem for {latest.day.isoformat()}: {title}\n{link}"
         await interaction.response.send_message(
             f"{text}\nNext post: {discord.utils.format_dt(upcoming)}"
         )

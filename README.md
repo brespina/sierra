@@ -60,9 +60,7 @@ build an invite link under OAuth2 with:
 The daily problem channel must allow all five; `/setup` names any that are
 missing.
 
-No privileged intents are needed, so leave them off. discord.py may warn at
-startup that the message content intent is missing; the bot only uses slash
-commands, buttons and forms, so ignore it.
+No privileged intents are needed, so leave them off.
 
 ## your data
 

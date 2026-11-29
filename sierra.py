@@ -7,6 +7,7 @@ __description__: for now, baseline reply bot providing algorithm
                  as i familiarize myself with discord.py API
 """
 
+import logging
 import os
 import random
 import sqlite3
@@ -33,7 +34,7 @@ DESIGN_BANK = ROOT / "design_bank" / "prompts.json"
 async def on_app_command_error(
     interaction: discord.Interaction, error: app_commands.AppCommandError
 ):
-    print(f"command error: {error!r}")
+    logging.getLogger(__name__).error("command error", exc_info=error)
     message = "Something went wrong running that command."
     if interaction.response.is_done():
         await interaction.followup.send(message, ephemeral=True)
@@ -54,7 +55,9 @@ class SierraBot(commands.Bot):
         start_timer: bool = False,
     ):
         # slash commands don't need the privileged message_content intent
-        super().__init__(command_prefix="!", intents=discord.Intents.default())
+        super().__init__(
+            command_prefix=commands.when_mentioned, intents=discord.Intents.default()
+        )
         self.db = db
         self.bank = bank
         self.rng = rng
@@ -130,7 +133,7 @@ def main():
         db, ProblemBank.load(QUESTION_BANK), random.Random(), start_timer=True
     )
     try:
-        bot.run(token)
+        bot.run(token, root_logger=True)
     finally:
         db.close()
 

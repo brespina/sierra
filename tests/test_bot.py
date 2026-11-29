@@ -1,4 +1,5 @@
 import asyncio
+import logging
 import random
 import re
 import sqlite3
@@ -11,7 +12,8 @@ import pytest
 from discord import app_commands
 from discord.ext import tasks
 
-from sierra import create_bot, open_database
+import sierra
+from sierra import create_bot, on_app_command_error, open_database
 from studybot.cogs.design import RevealButton, ScoreNoneButton, ScoreSelect
 from studybot.cogs.problems import build_embed
 from studybot.cogs.study import ExplainButton
@@ -119,6 +121,51 @@ def test_database_is_durable(tmp_path):
     reopened = open_database(path)
     assert reopened.execute("SELECT text FROM note").fetchall() == [("kept",)]
     reopened.close()
+
+
+@pytest.mark.parametrize("answered", [False, True], ids=["reply", "followup"])
+def test_command_error_is_logged_with_its_traceback(answered, caplog):
+    interaction = fake_interaction()
+    interaction.response.is_done.return_value = answered
+    try:
+        raise RuntimeError("disk is full")
+    except RuntimeError as raised:
+        error = app_commands.AppCommandError(str(raised))
+        error.__cause__ = raised
+
+    asyncio.run(on_app_command_error(interaction, error))
+
+    [record] = caplog.records
+    assert (record.name, record.levelno) == ("sierra", logging.ERROR)
+    assert record.exc_info[1] is error
+    assert "Traceback (most recent call last)" in caplog.text
+    if answered:
+        interaction.response.send_message.assert_not_awaited()
+        send = interaction.followup.send
+    else:
+        send = interaction.response.send_message
+    send.assert_awaited_once_with(
+        "Something went wrong running that command.", ephemeral=True
+    )
+
+
+def test_startup_does_not_warn_about_the_message_content_intent(caplog):
+    # the check discord.py makes while starting; it needs no connection
+    asyncio.run(make_bot()._async_setup_hook())
+
+    assert "message content intent" not in caplog.text
+
+
+def test_main_logs_every_logger_through_discords_handler(tmp_path, monkeypatch):
+    bot = MagicMock()
+    # the real get_token would load .env
+    monkeypatch.setattr(sierra, "get_token", lambda: "test-token")
+    monkeypatch.setattr(sierra, "create_bot", MagicMock(return_value=bot))
+    monkeypatch.setenv("SIERRA_DB", str(tmp_path / "sierra.db"))
+
+    sierra.main()
+
+    bot.run.assert_called_once_with("test-token", root_logger=True)
 
 
 def test_study_commands_are_registered():
@@ -427,6 +474,15 @@ def test_timezone_autocomplete_filters_and_caps():
     assert [c.value for c in london] == ["Europe/London"]
 
 
+@pytest.mark.parametrize("typed", ["new york", " New York ", "new_york"])
+def test_timezone_autocomplete_treats_spaces_as_underscores(typed):
+    cog = study_cog()
+
+    found = asyncio.run(cog.timezone_autocomplete(fake_interaction(), typed))
+
+    assert "America/New_York" in [c.value for c in found]
+
+
 NOON = datetime(2026, 1, 10, 12, tzinfo=timezone.utc)
 REQUIRED = (
     "view_channel",
@@ -583,7 +639,7 @@ def test_daily_shows_the_latest_problem_and_the_next_post():
 
     text = interaction.response.send_message.await_args.args[0]
     assert f"{number}. {cog.bot.bank.find(number).title}" in text
-    assert f"https://discord.com/channels/{SERVER}/{THREAD}" in text
+    assert f"https://discord.com/channels/{SERVER}/{CHANNEL}/{THREAD}" in text
     assert discord.utils.format_dt(tomorrow) in text
 
 

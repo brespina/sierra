@@ -42,7 +42,7 @@ def _days(count: int) -> str:
 
 def timezone_choices(current: str) -> list[app_commands.Choice[str]]:
     """Autocomplete suggestions for a timezone option."""
-    needle = current.strip().lower()
+    needle = current.strip().lower().replace(" ", "_")  # as the names spell it
     names = [name for name in sorted(available_timezones()) if needle in name.lower()]
     return [app_commands.Choice(name=name, value=name) for name in names[:25]]
 
