@@ -12,8 +12,10 @@ from discord import app_commands
 from discord.ext import tasks
 
 from sierra import create_bot, open_database
+from studybot.cogs.design import RevealButton, ScoreNoneButton, ScoreSelect
 from studybot.cogs.problems import build_embed
 from studybot.cogs.study import ExplainButton
+from studybot.design import CATEGORIES, DesignBank, DesignPrompt, Point
 from studybot.problems import Problem, ProblemBank
 from studybot.study import Result
 
@@ -126,7 +128,7 @@ def test_study_commands_are_registered():
 
     names = {"log", "review", "undo", "streak", "timezone"}
     assert names <= {c.name for c in bot.tree.get_commands()}
-    bot.add_dynamic_items.assert_called_once_with(ExplainButton)
+    bot.add_dynamic_items.assert_any_call(ExplainButton)
 
 
 def test_explain_button_template_matches_its_custom_id():
@@ -836,3 +838,329 @@ def test_timer_waits_until_the_bot_is_ready():
     asyncio.run(cog.post_loop._before_loop(cog))
 
     cog.bot.wait_until_ready.assert_awaited_once_with()
+
+
+def design_cog():
+    bot = make_bot()
+    asyncio.run(bot.add_features())
+    return bot.get_cog("DesignCog")
+
+
+def sent_view(interaction):
+    return interaction.response.send_message.await_args.kwargs["view"]
+
+
+def component_press(cog, **who):
+    interaction = fake_interaction(**who)
+    interaction.client = cog.bot
+    interaction.response.is_done = MagicMock(return_value=False)
+    return interaction
+
+
+def press(cog, view, custom_id, values=None, **who):
+    """Press a component of a sent view as it arrives after a restart.
+
+    discord.py rebuilds it from the message's components and routes it to a
+    registered dynamic item; the view that was sent plays no part.
+    """
+    interaction = component_press(cog, **who)
+    rows = [discord.components.ActionRow(row) for row in view.to_components()]
+    interaction.message.components = rows
+    interaction.message.interaction_metadata = None
+    [component] = [c for row in rows for c in row.children if c.custom_id == custom_id]
+    interaction.data = {"custom_id": custom_id, "component_type": component.type.value}
+    if values is not None:
+        interaction.data["values"] = values
+
+    async def flow():
+        store = cog.bot._connection._view_store
+        store.dispatch_view(component.type.value, custom_id, interaction)
+        await asyncio.gather(*(asyncio.all_tasks() - {asyncio.current_task()}))
+
+    asyncio.run(flow())
+    return interaction
+
+
+def reveal(cog, prompt_id="url-shortener", **who):
+    """Run /design for one prompt and press its Reveal checklist button."""
+    prompt = cog.bot.designs.get(prompt_id)
+    cog.bot.designs.next_prompt = MagicMock(return_value=prompt)
+    asked = run(cog.design, cog, **who)
+    return press(cog, sent_view(asked), f"reveal:{prompt_id}", **who)
+
+
+def score(cog, values, prompt_id="url-shortener", **who):
+    """Reveal a checklist, then choose points, or press none if `values` is None."""
+    view = sent_view(reveal(cog, prompt_id, **who))
+    kind = "score-none" if values is None else "score"
+    return press(cog, view, f"{kind}:{prompt_id}", values, **who)
+
+
+def every_message(interaction):
+    """The text of each reply, all of which must be visible to the member alone."""
+    sends = interaction.response.send_message, interaction.followup.send
+    calls = [call for send in sends for call in send.await_args_list]
+    assert calls
+    assert all(call.kwargs["ephemeral"] is True for call in calls)
+    return [call.args[0] for call in calls]
+
+
+def long_prompt():
+    """The largest checklist the design bank accepts: 25 points of 100 characters."""
+    points = tuple(
+        Point(CATEGORIES[i % len(CATEGORIES)], f"{i:02d}".ljust(100, "x"))
+        for i in range(25)
+    )
+    return DesignPrompt("long", "t" * 100, "b" * 1000, points)
+
+
+def test_design_command_and_components_are_registered():
+    bot = make_bot()
+    bot.add_dynamic_items = MagicMock(wraps=bot.add_dynamic_items)
+    asyncio.run(bot.add_features())
+
+    found = {c.name: c.to_dict(bot.tree) for c in bot.tree.get_commands()}
+    assert found["design"]["options"] == []
+    bot.add_dynamic_items.assert_any_call(RevealButton, ScoreSelect, ScoreNoneButton)
+
+
+def test_design_bank_is_found_from_any_working_directory(tmp_path, monkeypatch):
+    bank = ProblemBank.load(Path("question_bank"))
+    db = sqlite3.connect(":memory:", isolation_level=None)
+    monkeypatch.chdir(tmp_path)
+
+    bot = create_bot(db, bank, random.Random(0))
+
+    assert bot.designs.get("url-shortener") is not None
+
+
+@pytest.mark.parametrize(
+    "item, prefix",
+    [
+        (RevealButton, "reveal"),
+        (ScoreSelect, "score"),
+        (ScoreNoneButton, "score-none"),
+    ],
+)
+def test_design_component_templates(item, prefix):
+    template = item.__discord_ui_compiled_template__
+
+    assert template.fullmatch(f"{prefix}:url-shortener")["id"] == "url-shortener"
+    assert template.fullmatch(f"{prefix}:" + "a" * 60)
+    for bad in ("", "a" * 61, "Url", "a_b", "a b"):
+        assert not template.fullmatch(f"{prefix}:{bad}")
+
+
+def test_design_gives_a_prompt_not_yet_done():
+    cog = design_cog()
+    wanted = cog.bot.designs.get("rate-limiter")
+    for _ in range(len(cog.bot.designs) - 1):
+        done = cog.study.designs_done(MEMBER) | {wanted.id}
+        other = cog.bot.designs.next_prompt(done, random.Random(0))
+        cog.study.record_design(MEMBER, SERVER, other.id, set(), NOON)
+    assert len(cog.study.designs_done(MEMBER)) == len(cog.bot.designs) - 1
+
+    interaction = run(cog.design, cog)
+
+    send = interaction.response.send_message
+    send.assert_awaited_once()
+    assert send.await_args.kwargs["ephemeral"] is True
+    embed = send.await_args.kwargs["embed"]
+    assert (embed.title, embed.description) == (wanted.title, wanted.brief)
+    view = sent_view(interaction)
+    [button] = view.children
+    assert button.custom_id == "reveal:rate-limiter"
+    assert button.item.label == "Reveal checklist"
+    assert view.is_persistent()
+
+
+def test_reveal_shows_the_points_by_category_with_scoring_controls():
+    cog = design_cog()
+    prompt = cog.bot.designs.get("url-shortener")
+
+    interaction = reveal(cog)
+
+    send = interaction.response.send_message
+    send.assert_awaited_once()
+    assert send.await_args.kwargs["ephemeral"] is True
+    headings = (
+        "**Requirements**",
+        "**Scale estimates**",
+        "**Data model and API**",
+        "**Trade-offs**",
+        "**Bottlenecks**",
+    )
+    expected = []
+    for category, heading in zip(CATEGORIES, headings):
+        expected.append(heading)
+        expected += [f"• {p.text}" for p in prompt.checklist if p.category == category]
+    assert send.await_args.kwargs["embed"].description.splitlines() == expected
+    view = sent_view(interaction)
+    assert view.is_persistent()
+    select, none = view.children
+    assert select.custom_id == "score:url-shortener"
+    assert [(o.value, o.label) for o in select.item.options] == [
+        (str(i), p.text) for i, p in enumerate(prompt.checklist)
+    ]
+    assert select.item.min_values == 1
+    assert select.item.max_values == len(prompt.checklist)
+    assert none.custom_id == "score-none:url-shortener"
+    assert none.item.label == "I covered none"
+    # revealing is not a design session
+    assert cog.study.designs_done(MEMBER) == set()
+
+
+def test_choosing_points_records_them_and_shows_what_was_missed():
+    cog = design_cog()
+    points = cog.bot.designs.get("url-shortener").checklist
+
+    interaction = score(cog, ["0", "2"])
+
+    assert cog.study.design_covered(MEMBER, "url-shortener") == [{0, 2}]
+    text = "\n".join(every_message(interaction))
+    assert f"2 of {len(points)}" in text
+    for index, point in enumerate(points):
+        assert (point.text in text) is (index not in {0, 2})
+
+
+def test_covering_none_records_an_empty_session():
+    cog = design_cog()
+    points = cog.bot.designs.get("url-shortener").checklist
+
+    interaction = score(cog, None)
+
+    assert cog.study.design_covered(MEMBER, "url-shortener") == [set()]
+    text = "\n".join(every_message(interaction))
+    assert f"0 of {len(points)}" in text
+    assert all(point.text in text for point in points)
+
+
+def test_covering_everything_misses_nothing():
+    cog = design_cog()
+    points = cog.bot.designs.get("url-shortener").checklist
+
+    interaction = score(cog, [str(i) for i in range(len(points))])
+
+    [text] = every_message(interaction)
+    assert f"{len(points)} of {len(points)}" in text
+    assert "Missed" not in text
+    assert not any(point.text in text for point in points)
+
+
+def test_choices_beyond_the_checklist_are_ignored():
+    cog = design_cog()
+    count = len(cog.bot.designs.get("url-shortener").checklist)
+
+    # as from a select sent before the checklist was shortened
+    interaction = score(cog, ["0", str(count)])
+
+    assert cog.study.design_covered(MEMBER, "url-shortener") == [{0}]
+    assert f"1 of {count}" in every_message(interaction)[0]
+
+
+def test_a_full_checklist_fits_discords_limits():
+    cog = design_cog()
+    prompt = long_prompt()
+    cog.bot.designs = DesignBank([prompt])
+
+    shown = reveal(cog, "long")
+    embed = shown.response.send_message.await_args.kwargs["embed"]
+    assert len(embed.description) <= 4096
+    assert all(point.text in embed.description for point in prompt.checklist)
+
+    scored = press(cog, sent_view(shown), "score-none:long")
+    messages = every_message(scored)
+    assert len(messages) > 1
+    assert all(len(message) <= 2000 for message in messages)
+    lines = "\n".join(messages).splitlines()
+    assert all(f"• {point.text}" in lines for point in prompt.checklist)
+
+
+@pytest.mark.parametrize(
+    "item, values",
+    [
+        (lambda: RevealButton("gone"), None),
+        (
+            lambda: ScoreSelect("gone", [discord.SelectOption(label="a", value="0")]),
+            ["0"],
+        ),
+        (lambda: ScoreNoneButton("gone"), None),
+    ],
+    ids=["reveal", "score", "score-none"],
+)
+def test_a_prompt_no_longer_in_the_bank_is_reported(item, values):
+    cog = design_cog()
+
+    async def build():
+        view = discord.ui.View(timeout=None)
+        view.add_item(item())
+        return view
+
+    view = asyncio.run(build())
+
+    interaction = press(cog, view, view.children[0].custom_id, values)
+
+    assert "no longer" in reply(interaction)
+    assert cog.study.designs_done(MEMBER) == set()
+
+
+@pytest.mark.parametrize(
+    "server, zone", [(SERVER, "Asia/Tokyo"), (None, "UTC")], ids=["server", "dm"]
+)
+def test_first_design_session_takes_the_servers_timezone(server, zone):
+    cog = design_cog()
+    cog.daily.configure(SERVER, CHANNEL, time(0, 0), "Asia/Tokyo")
+
+    score(cog, None, server=server)
+
+    assert cog.study.timezone(MEMBER) == zone
+
+
+def test_design_session_belongs_to_the_member_who_pressed():
+    cog = design_cog()
+
+    score(cog, ["1"], member=MEMBER + 1)
+
+    assert cog.study.design_covered(MEMBER + 1, "url-shortener") == [{1}]
+    assert cog.study.designs_done(MEMBER) == set()
+
+
+@pytest.mark.parametrize("values", [["0"], None], ids=["score", "score-none"])
+def test_failed_scoring_is_reported_to_the_member(values, caplog):
+    cog = design_cog()
+    cog.study.record_design = MagicMock(side_effect=RuntimeError("disk is full"))
+
+    interaction = score(cog, values)
+
+    text = reply(interaction)
+    assert "went wrong" in text
+    assert "disk is full" not in text
+    assert "disk is full" in caplog.text
+
+
+def test_failed_reveal_is_reported_to_the_member(caplog):
+    cog = design_cog()
+    view = sent_view(run(cog.design, cog))
+    cog.bot.designs.get = MagicMock(side_effect=RuntimeError("boom"))
+
+    interaction = press(cog, view, view.children[0].custom_id)
+
+    assert "went wrong" in reply(interaction)
+    assert "boom" in caplog.text
+
+
+def test_failure_after_responding_is_reported_as_a_followup(caplog):
+    cog = design_cog()
+    cog.reveal = AsyncMock(side_effect=refusal())
+    interaction = component_press(cog)
+    interaction.response.is_done.return_value = True
+
+    async def flow():
+        await RevealButton("url-shortener").callback(interaction)
+
+    asyncio.run(flow())
+
+    interaction.response.send_message.assert_not_awaited()
+    interaction.followup.send.assert_awaited_once()
+    assert interaction.followup.send.await_args.kwargs == {"ephemeral": True}
+    assert "went wrong" in interaction.followup.send.await_args.args[0]

@@ -17,14 +17,17 @@ from discord import app_commands
 from discord.ext import commands
 
 from studybot.cogs.daily import DailyCog
+from studybot.cogs.design import DesignCog
 from studybot.cogs.problems import Problems
 from studybot.cogs.study import StudyCog
 from studybot.daily import Daily
+from studybot.design import DesignBank
 from studybot.problems import ProblemBank
 from studybot.study import Study
 
 ROOT = Path(__file__).parent
 QUESTION_BANK = ROOT / "question_bank"
+DESIGN_BANK = ROOT / "design_bank" / "prompts.json"
 
 
 async def on_app_command_error(
@@ -46,6 +49,7 @@ class SierraBot(commands.Bot):
         rng: random.Random,
         study: Study,
         daily: Daily,
+        designs: DesignBank,
         *,
         start_timer: bool = False,
     ):
@@ -56,6 +60,7 @@ class SierraBot(commands.Bot):
         self.rng = rng
         self.study = study
         self.daily = daily
+        self.designs = designs
         self.start_timer = start_timer
         self.tree.error(on_app_command_error)
 
@@ -63,6 +68,7 @@ class SierraBot(commands.Bot):
         await self.add_cog(Problems(self))
         await self.add_cog(StudyCog(self))
         await self.add_cog(DailyCog(self))
+        await self.add_cog(DesignCog(self))
 
     async def setup_hook(self):
         # runs once at startup, unlike on_ready which repeats on reconnects
@@ -90,6 +96,7 @@ def create_bot(
         rng,
         Study(db),
         Daily(db, bank, rng),
+        DesignBank.load(DESIGN_BANK),
         start_timer=start_timer,
     )
 
