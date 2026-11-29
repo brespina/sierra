@@ -48,6 +48,40 @@ python sierra.py
 `.env` is gitignored, so your token stays out of the repo. You can also set
 `DISCORD_TOKEN` as an environment variable instead.
 
+## running on a Raspberry Pi
+
+Use 64-bit Raspberry Pi OS. Run only one copy of the bot per token: stop it on
+your computer first.
+
+```sh
+sudo apt update && sudo apt install -y git python3-venv
+git clone -b study-bot https://github.com/brespina/sierra.git ~/sierra
+cd ~/sierra
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+cp .env.example .env && chmod 600 .env
+nano .env                      # put your bot token in it
+.venv/bin/python sierra.py     # check it connects, then stop with Ctrl+C
+```
+
+To start it on boot and restart it if it crashes:
+
+```sh
+sed "s/YOUR_USER/$USER/g" deploy/sierra.service | sudo tee /etc/systemd/system/sierra.service > /dev/null
+sudo systemctl daemon-reload
+sudo systemctl enable --now sierra
+journalctl -u sierra -f        # live logs
+```
+
+To keep history from another machine, copy its `sierra.db` into `~/sierra`
+while the bot is stopped on both. To update:
+
+```sh
+cd ~/sierra && git pull
+.venv/bin/pip install -r requirements.txt
+sudo systemctl restart sierra
+```
+
 ## inviting the bot
 
 In the [Discord Developer Portal](https://discord.com/developers/applications),

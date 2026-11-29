@@ -1,0 +1,15 @@
+[Unit]
+Description=Sierra Discord study bot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=YOUR_USER
+WorkingDirectory=/home/YOUR_USER/sierra
+ExecStart=/home/YOUR_USER/sierra/.venv/bin/python sierra.py
+Environment=PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

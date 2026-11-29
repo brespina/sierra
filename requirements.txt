@@ -1,3 +1,4 @@
 discord.py==2.4.*
 python-dotenv>=1.0
 tzdata
+audioop-lts; python_version >= "3.13"
