@@ -70,3 +70,31 @@ def test_markers_inside_a_line_are_kept():
     text = "n - 1 > 0 # i * 2. 3.\nv2. next"
     out = explanation_message("ann-b", TWO_SUM, text, "O(n)", "O(1)")
     assert f"||{text}||" in out and out.startswith("ann-b")
+
+
+def test_header_name_cannot_open_formatting():
+    out = explanation_message("x**_~[", TWO_SUM, "n**2 _a_ ~~b~~ [c]", "y", "z")
+    header, approach = out.split("\n")[:2]
+    assert header == "x∗∗＿∼［ explained 1. Two Sum"
+    assert approach == "Approach: ||n**2 _a_ ~~b~~ [c]||"
+
+
+def test_header_title_cannot_break_spoilers():
+    hostile = Problem(7, "a*_~[ || ` \\", "hostile", "algorithms", 1, False)
+    header = explanation_message("ann", hostile, "x", "y", "z").split("\n")[0]
+    assert header == (
+        "ann explained 7. "
+        "a∗＿∼［ ǀǀ ˋ ＼"
+    )
+
+
+def test_plus_list_neutralised():
+    out = explanation_message("+ ann", TWO_SUM, "+ a\n  + b\nc + d", "y", "z")
+    assert out.startswith("＋ ann")
+    assert "||＋ a\n  ＋ b\nc + d||" in out
+
+
+def test_max_length_fits_with_hostile_header():
+    title = Problem(9999, "[" * 150, "long", "algorithms", 3, False)
+    out = explanation_message("*" * 32, title, "+" * 1500, "_" * 100, "~" * 100)
+    assert len(out) <= 2000
