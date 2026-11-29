@@ -1,3 +1,5 @@
+import pytest
+
 from studybot.formatting import explanation_message
 from studybot.problems import Problem
 
@@ -98,3 +100,30 @@ def test_max_length_fits_with_hostile_header():
     title = Problem(9999, "[" * 150, "long", "algorithms", 3, False)
     out = explanation_message("*" * 32, title, "+" * 1500, "_" * 100, "~" * 100)
     assert len(out) <= 2000
+
+
+def test_parenthesis_numbered_list_neutralised():
+    out = explanation_message("1) ann", TWO_SUM, "1) x\n  2) y\nf(3) z 4)", "y", "z")
+    assert out.startswith("1❩ ann")
+    assert "||1❩ x\n  2❩ y\nf(3) z 4)||" in out
+
+
+# Every character str.splitlines treats as ending a line.
+@pytest.mark.parametrize(
+    "end", list("\n\r\x0b\x0c\x1c\x1d\x1e\x85\u2028\u2029"), ids=ascii
+)
+def test_every_line_break_starts_a_line(end):
+    text = end.join(["a", "# b", "  - c", "> d", "1. e", "* f", "+ g", "2) h"])
+    expected = end.join(
+        [
+            "a",
+            "＃ b",
+            "  ‐ c",
+            "＞ d",
+            "1․ e",
+            "∗ f",
+            "＋ g",
+            "2❩ h",
+        ]
+    )
+    assert f"||{expected}||" in explanation_message("ann", TWO_SUM, text, "y", "z")

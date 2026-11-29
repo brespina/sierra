@@ -31,14 +31,20 @@ MARKERS = {
     "*": "∗",
     "+": "＋",
 }
-NUMBER_DOT = "․"
-# A marker, or the dot of a numbered list, after any indentation on any line.
-LINE_START = re.compile(r"(?<![^\r\n])([^\S\r\n]*)(?:([#>*+-])|([0-9]+)\.)")
+# What follows the digits of a numbered list. NFKC leaves U+2769 as it is, unlike
+# the fullwidth parenthesis.
+NUMBER_ENDS = {".": "․", ")": "❩"}
+# The characters str.splitlines ends a line at, written for a regex class.
+LINE_BREAKS = r"\n\r\x0b\x0c\x1c\x1d\x1e\x85\u2028\u2029"
+# A marker, or the end of a list number, after any indentation on any line.
+LINE_START = re.compile(
+    rf"(?<![^{LINE_BREAKS}])([^\S{LINE_BREAKS}]*)(?:([#>*+-])|([0-9]+)([.)]))"
+)
 
 
 def _replace_marker(match: re.Match) -> str:
-    indent, marker, digits = match.groups()
-    return indent + (MARKERS[marker] if marker else digits + NUMBER_DOT)
+    indent, marker, digits, end = match.groups()
+    return indent + (MARKERS[marker] if marker else digits + NUMBER_ENDS[end])
 
 
 def _neutralise(text: str) -> str:
