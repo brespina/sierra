@@ -101,6 +101,9 @@ class DesignBank:
             raise ValueError(f"{path}: wrong shape ({error!r})") from error
         return cls(prompts)
 
+    def __len__(self) -> int:
+        return len(self._by_id)
+
     def get(self, prompt_id: str) -> DesignPrompt | None:
         return self._by_id.get(prompt_id)
 

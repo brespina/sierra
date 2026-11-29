@@ -1,6 +1,7 @@
 import json
 import random
 from dataclasses import replace
+from pathlib import Path
 
 import pytest
 
@@ -105,3 +106,11 @@ def test_next_prompt_skips_done():
 def test_next_prompt_when_all_done():
     bank = DesignBank([PROMPT, replace(PROMPT, id="b")])
     assert bank.next_prompt({"a", "b"}, random.Random(0)).id in {"a", "b"}
+
+
+def test_len_counts_prompts():
+    assert len(DesignBank([PROMPT, replace(PROMPT, id="b")])) == 2
+
+
+def test_starter_prompts_load():
+    assert len(DesignBank.load(Path("design_bank/prompts.json"))) >= 15
