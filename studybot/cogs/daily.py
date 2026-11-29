@@ -2,7 +2,7 @@
 
 import logging
 import re
-from datetime import datetime, time, timezone
+from datetime import date, datetime, time, timezone
 from zoneinfo import available_timezones
 
 import discord
@@ -34,6 +34,9 @@ class DailyCog(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
         self.daily = bot.daily
+        # sent but not yet recorded: (server, day) -> (channel, message). It lives
+        # only in memory, so a restart before the record succeeds sends again.
+        self._unrecorded: dict[tuple[int, date], tuple[int, int]] = {}
 
     async def cog_load(self):
         if self.bot.start_timer:
@@ -122,7 +125,12 @@ class DailyCog(commands.Cog):
 
     async def post_due(self, now: datetime) -> None:
         """Send every due daily problem; one server's failure leaves the rest."""
+        # first, and not driven by pending, which moves on when the day changes
+        for server_id, day in list(self._unrecorded):
+            self._record(server_id, day)
         for item in self.daily.pending(now):
+            if (item.server_id, item.day) in self._unrecorded:
+                continue  # already sent
             try:
                 await self._post(item)
             except Exception:
@@ -134,9 +142,23 @@ class DailyCog(commands.Cog):
         if channel is None:
             channel = await self.bot.fetch_channel(item.channel_id)
         message = await channel.send(embed=build_embed(problem))
-        # recorded before anything else can fail, so the day is never sent twice
-        self.daily.mark_posted(item.server_id, item.day, channel.id, message.id)
+        # noted before anything else can fail, so this run never sends the day again
+        self._unrecorded[item.server_id, item.day] = (channel.id, message.id)
+        self._record(item.server_id, item.day)
         await message.create_thread(name=f"Daily: {problem.title}"[:100])
+
+    def _record(self, server_id: int, day: date) -> None:
+        """Mark a sent problem posted, keeping it to try again if that fails."""
+        try:
+            self.daily.mark_posted(server_id, day, *self._unrecorded[server_id, day])
+        except Exception:
+            log.exception(
+                "Sent the daily problem of server %s for %s but could not record it",
+                server_id,
+                day,
+            )
+        else:
+            del self._unrecorded[server_id, day]
 
     @tasks.loop(minutes=1)
     async def post_loop(self):

@@ -718,6 +718,69 @@ def test_day_is_marked_posted_between_the_send_and_the_thread():
     assert seen == [None, 100]
 
 
+def fail_mark_posted(cog, times):
+    """Make recording a sent daily problem fail the first `times` times."""
+    real = cog.daily.mark_posted
+    errors = [sqlite3.OperationalError("database or disk is full")] * times
+
+    def mark_posted(*args):
+        if errors:
+            raise errors.pop()
+        real(*args)
+
+    cog.daily.mark_posted = mark_posted
+
+
+def test_unrecorded_post_is_recorded_later_without_sending_again(caplog):
+    cog, channels = posting_cog(1, 2)
+    fail_mark_posted(cog, times=1)
+
+    asyncio.run(cog.post_due(NOON))
+
+    assert cog.daily.latest(1) is None
+    assert cog.daily.latest(2).message_id == 200
+    assert "server 1" in caplog.text
+    assert "database or disk is full" in caplog.text
+
+    asyncio.run(cog.post_due(NOON))
+
+    channels[10].send.assert_awaited_once()
+    latest = cog.daily.latest(1)
+    assert (latest.channel_id, latest.message_id) == (10, 100)
+    assert pending_servers(cog) == []
+
+
+def test_record_that_keeps_failing_never_sends_again(caplog):
+    cog, channels = posting_cog(1)
+    fail_mark_posted(cog, times=3)
+
+    for _ in range(3):
+        asyncio.run(cog.post_due(NOON))
+
+    assert cog.daily.latest(1) is None
+    assert caplog.text.count("database or disk is full") >= 3
+
+    asyncio.run(cog.post_due(NOON))
+    asyncio.run(cog.post_due(NOON))
+
+    channels[10].send.assert_awaited_once()
+    # the message went out, so it still gets its thread, and only one
+    sent_message(channels[10]).create_thread.assert_awaited_once()
+    assert cog.daily.latest(1).message_id == 100
+
+
+def test_unrecorded_post_is_recorded_after_its_day_has_passed():
+    cog, channels = posting_cog(1)
+    fail_mark_posted(cog, times=1)
+    asyncio.run(cog.post_due(NOON))
+
+    # the next morning, before the post time, so nothing is pending
+    asyncio.run(cog.post_due(NOON + timedelta(hours=20)))
+
+    channels[10].send.assert_awaited_once()
+    assert cog.daily.latest(1).day == NOON.date()
+
+
 def test_timer_is_not_started_unless_asked():
     cog = daily_cog()
 
