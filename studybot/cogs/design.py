@@ -1,7 +1,5 @@
 """The /design command, and the components that reveal and score a checklist."""
 
-import functools
-import logging
 from collections.abc import Container
 from datetime import datetime, timezone
 
@@ -9,17 +7,14 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
+from studybot.cogs.components import messages, reports_errors
 from studybot.design import CATEGORIES, DesignPrompt
 
 PROMPT_ID = r"(?P<id>[a-z0-9-]{1,60})"
-MESSAGE_LIMIT = 2000  # characters Discord allows in one message
 
 UNKNOWN_PROMPT = (
     "That design prompt is no longer in the design bank. Run /design for another."
 )
-COMPONENT_FAILED = "Something went wrong. Please try again."
-
-log = logging.getLogger(__name__)
 
 
 def _now() -> datetime:
@@ -38,35 +33,6 @@ def _by_category(prompt: DesignPrompt, skip: Container[int] = ()) -> list[str]:
         if points:
             lines += [f"**{category[0].upper()}{category[1:]}**", *points]
     return lines
-
-
-def _messages(lines: list[str]) -> list[str]:
-    """Join lines into as few messages as the limit allows, never cutting a line."""
-    messages: list[str] = []
-    for line in lines:
-        if messages and len(messages[-1]) + 1 + len(line) <= MESSAGE_LIMIT:
-            messages[-1] += "\n" + line
-        else:
-            messages.append(line)
-    return messages
-
-
-def _reports_errors(callback):
-    """Tell the member when a component fails; discord.py would only log it."""
-
-    @functools.wraps(callback)
-    async def wrapped(self, interaction: discord.Interaction):
-        try:
-            await callback(self, interaction)
-        except Exception:
-            log.exception("Design component %s failed", self.custom_id)
-            if interaction.response.is_done():
-                send = interaction.followup.send
-            else:
-                send = interaction.response.send_message
-            await send(COMPONENT_FAILED, ephemeral=True)
-
-    return wrapped
 
 
 class RevealButton(
@@ -88,7 +54,7 @@ class RevealButton(
     async def from_custom_id(cls, interaction, item, match):
         return cls(match["id"])
 
-    @_reports_errors
+    @reports_errors
     async def callback(self, interaction: discord.Interaction):
         cog = interaction.client.get_cog(DesignCog.__name__)
         await cog.reveal(interaction, self.prompt_id)
@@ -115,7 +81,7 @@ class ScoreSelect(
     async def from_custom_id(cls, interaction, item, match):
         return cls(match["id"], item.options)
 
-    @_reports_errors
+    @reports_errors
     async def callback(self, interaction: discord.Interaction):
         cog = interaction.client.get_cog(DesignCog.__name__)
         covered = {int(value) for value in self.item.values}
@@ -141,7 +107,7 @@ class ScoreNoneButton(
     async def from_custom_id(cls, interaction, item, match):
         return cls(match["id"])
 
-    @_reports_errors
+    @reports_errors
     async def callback(self, interaction: discord.Interaction):
         cog = interaction.client.get_cog(DesignCog.__name__)
         await cog.score(interaction, self.prompt_id, set())
@@ -217,7 +183,7 @@ class DesignCog(commands.Cog):
         lines = [f"{prompt.title}: you covered {len(covered)} of {total} points."]
         missed = _by_category(prompt, skip=covered)
         lines += ["Missed:", *missed] if missed else ["That's the whole checklist."]
-        first, *rest = _messages(lines)
+        first, *rest = messages(lines)
         await interaction.response.send_message(first, ephemeral=True)
         for text in rest:
             await interaction.followup.send(text, ephemeral=True)

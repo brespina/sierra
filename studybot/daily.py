@@ -93,6 +93,11 @@ class Daily:
         ).fetchone()
         return row[0] if row else None
 
+    def local_day(self, server_id: int, now: datetime) -> date | None:
+        """Today in the server's timezone, or None before it is set up."""
+        tz = self.server_timezone(server_id)
+        return now.astimezone(_zone(tz)).date() if tz else None
+
     def pending(self, now: datetime) -> list[Pending]:
         """The due, unsent daily problems, one per server at most."""
         rows = self._db.execute(

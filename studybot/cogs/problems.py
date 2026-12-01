@@ -4,6 +4,7 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
+from studybot.cogs.components import result_view
 from studybot.problems import Problem
 
 PROBLEM_SET_NAMES = {
@@ -77,7 +78,9 @@ class Problems(commands.Cog):
             )
             return
 
-        await interaction.response.send_message(embed=build_embed(problem))
+        await interaction.response.send_message(
+            embed=build_embed(problem), view=result_view(problem.number)
+        )
 
     @app_commands.command(
         name="get_question_by_id",
@@ -102,4 +105,6 @@ class Problems(commands.Cog):
             )
             return
 
-        await interaction.response.send_message(embed=build_embed(problem))
+        await interaction.response.send_message(
+            embed=build_embed(problem), view=result_view(problem.number)
+        )

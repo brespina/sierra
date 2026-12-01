@@ -11,24 +11,32 @@ import logging
 import os
 import random
 import sqlite3
+from datetime import datetime, timezone
 from pathlib import Path
 
 import discord
 from discord import app_commands
 from discord.ext import commands
 
+from studybot import backup
 from studybot.cogs.daily import DailyCog
 from studybot.cogs.design import DesignCog
+from studybot.cogs.learn import LearnCog
 from studybot.cogs.problems import Problems
 from studybot.cogs.study import StudyCog
+from studybot.cogs.upkeep import UpkeepCog
 from studybot.daily import Daily
 from studybot.design import DesignBank
+from studybot.path import StudyPath
 from studybot.problems import ProblemBank
-from studybot.study import Study
+from studybot.progress import Progress
+from studybot.reminders import Reminders
+from studybot.study import Study, needs_upgrade
 
 ROOT = Path(__file__).parent
 QUESTION_BANK = ROOT / "question_bank"
 DESIGN_BANK = ROOT / "design_bank" / "prompts.json"
+PATH_BANK = ROOT / "path_bank" / "path.json"
 
 
 async def on_app_command_error(
@@ -51,6 +59,7 @@ class SierraBot(commands.Bot):
         study: Study,
         daily: Daily,
         designs: DesignBank,
+        path: StudyPath,
         *,
         start_timer: bool = False,
     ):
@@ -64,6 +73,9 @@ class SierraBot(commands.Bot):
         self.study = study
         self.daily = daily
         self.designs = designs
+        self.path = path
+        self.progress = Progress(study, path, bank, rng)
+        self.reminders = Reminders(db, study)
         self.start_timer = start_timer
         self.tree.error(on_app_command_error)
 
@@ -72,6 +84,8 @@ class SierraBot(commands.Bot):
         await self.add_cog(StudyCog(self))
         await self.add_cog(DailyCog(self))
         await self.add_cog(DesignCog(self))
+        await self.add_cog(LearnCog(self))
+        await self.add_cog(UpkeepCog(self))
 
     async def setup_hook(self):
         # runs once at startup, unlike on_ready which repeats on reconnects
@@ -100,6 +114,7 @@ def create_bot(
         Study(db),
         Daily(db, bank, rng),
         DesignBank.load(DESIGN_BANK),
+        StudyPath.load(PATH_BANK),
         start_timer=start_timer,
     )
 
@@ -107,6 +122,13 @@ def create_bot(
 def open_database(path: Path) -> sqlite3.Connection:
     # autocommit: every write is durable unless inside an explicit transaction
     return sqlite3.connect(path, isolation_level=None)
+
+
+def backup_before_upgrade(db: sqlite3.Connection) -> None:
+    """Keep a copy of an older database; failing here stops the bot starting."""
+    if needs_upgrade(db):
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+        print("Saved", backup.copy(backup.database_path(db), f"before-upgrade-{stamp}.db"))
 
 
 def get_token() -> str:
@@ -129,6 +151,7 @@ def get_token() -> str:
 def main():
     token = get_token()  # loads .env first, so it can set SIERRA_DB too
     db = open_database(Path(os.environ.get("SIERRA_DB") or ROOT / "sierra.db"))
+    backup_before_upgrade(db)
     bot = create_bot(
         db, ProblemBank.load(QUESTION_BANK), random.Random(), start_timer=True
     )

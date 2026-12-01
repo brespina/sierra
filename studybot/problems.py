@@ -32,6 +32,7 @@ class ProblemBank:
         self._by_number = {
             p.number: p for p in sorted(problems, key=lambda p: p.number)
         }
+        self._by_slug = {p.slug: p for p in self._by_number.values()}
 
     @classmethod
     def load(cls, directory: Path) -> "ProblemBank":
@@ -54,6 +55,11 @@ class ProblemBank:
 
     def find(self, number: int) -> Problem | None:
         return self._by_number.get(number)
+
+    def in_text(self, text: str) -> Problem | None:
+        """The first LeetCode link in the text that leads to a known problem."""
+        slugs = re.findall(r"leetcode\.com/problems/([a-z0-9-]+)", text)
+        return next((self._by_slug[s] for s in slugs if s in self._by_slug), None)
 
     def parse(self, text: str) -> Problem | None:
         """The problem whose number was typed, or None for anything else."""

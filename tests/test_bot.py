@@ -14,6 +14,7 @@ from discord.ext import tasks
 
 import sierra
 from sierra import create_bot, on_app_command_error, open_database
+from studybot.cogs.components import ITEMS
 from studybot.cogs.design import RevealButton, ScoreNoneButton, ScoreSelect
 from studybot.cogs.problems import build_embed
 from studybot.cogs.study import ExplainButton
@@ -175,7 +176,7 @@ def test_study_commands_are_registered():
 
     names = {"log", "review", "undo", "streak", "timezone"}
     assert names <= {c.name for c in bot.tree.get_commands()}
-    bot.add_dynamic_items.assert_any_call(ExplainButton)
+    bot.add_dynamic_items.assert_any_call(ExplainButton, *ITEMS)
 
 
 def test_explain_button_template_matches_its_custom_id():
@@ -206,7 +207,10 @@ def test_log_records_and_replies_with_due_date_and_explain_button():
     assert (attempt.local_date + timedelta(days=7)).isoformat() in text
     assert cog.study.timezone(MEMBER) == "Asia/Tokyo"
     view = interaction.response.send_message.await_args.kwargs["view"]
-    assert [item.custom_id for item in view.children] == [f"explain:{attempt.id}"]
+    assert [item.custom_id for item in view.children] == [
+        f"note:{attempt.id}",
+        f"explain:{attempt.id}",
+    ]
 
 
 def test_log_in_direct_messages_has_no_explain_button():
@@ -214,7 +218,8 @@ def test_log_in_direct_messages_has_no_explain_button():
     interaction = run(cog.log, cog, "1", choice(Result.FAILED), server=None)
 
     reply(interaction)
-    assert "view" not in interaction.response.send_message.await_args.kwargs
+    view = interaction.response.send_message.await_args.kwargs["view"]
+    assert [item.custom_id for item in view.children] == ["note:1"]
     assert cog.study.timezone(MEMBER) == "UTC"
 
 
@@ -856,12 +861,13 @@ def test_timer_starts_on_load_and_is_cancelled_on_unload(monkeypatch):
 
     async def flow():
         await bot.add_features()
-        start.assert_called_once_with()
+        assert start.call_count == 3  # daily posts, reminders and backups
         cancel.assert_not_called()
-        await bot.remove_cog("DailyCog")
+        for name in ("DailyCog", "UpkeepCog"):
+            await bot.remove_cog(name)
 
     asyncio.run(flow())
-    cancel.assert_called_once_with()
+    assert cancel.call_count == 3
 
 
 def test_timer_runs_every_minute_with_the_current_utc_time():

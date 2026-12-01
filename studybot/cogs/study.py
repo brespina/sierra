@@ -1,5 +1,6 @@
 """Slash commands for a member's own study history, and sharing explanations."""
 
+from dataclasses import replace
 from datetime import datetime, timezone
 from zoneinfo import available_timezones
 
@@ -7,11 +8,24 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
+from studybot.cogs.components import (
+    ITEMS,
+    UNKNOWN_PROBLEM,
+    Form,
+    NoteButton,
+    PickSelect,
+    reports_errors,
+    send_private,
+    view_of,
+)
+from studybot.cogs.learn import open_problem
 from studybot.formatting import explanation_message
 from studybot.problems import Problem
-from studybot.study import Attempt, Result, Study
+from studybot.study import Attempt, Result, Study, Written
 
 REVIEW_LIMIT = 10
+NOTE_LIMIT = 500
+NOTES_SHOWN = 10
 
 RESULT_CHOICES = [
     app_commands.Choice(name="Solved", value=Result.SOLVED.value),
@@ -26,8 +40,9 @@ CANNOT_EXPLAIN = (
     "That attempt can't be explained: it was undone, it isn't yours, "
     "or its problem is no longer in the problem bank."
 )
+NOT_YOUR_ATTEMPT = "That attempt was undone or isn't yours."
 POST_REFUSED = (
-    "Discord refused the explanation, so it wasn't posted. "
+    "Discord refused the explanation, so it wasn't posted (it is in your /notes). "
     "If it is very long, shorten it and press Explain again."
 )
 
@@ -47,7 +62,7 @@ def timezone_choices(current: str) -> list[app_commands.Choice[str]]:
     return [app_commands.Choice(name=name, value=name) for name in names[:25]]
 
 
-class ExplanationModal(discord.ui.Modal, title="Explain your approach"):
+class ExplanationModal(Form, title="Explain your approach"):
     approach = discord.ui.TextInput(
         label="Approach", style=discord.TextStyle.paragraph, max_length=1500
     )
@@ -69,6 +84,48 @@ class ExplanationModal(discord.ui.Modal, title="Explain your approach"):
         )
 
 
+class NoteModal(Form, title="Your private note"):
+    note = discord.ui.TextInput(
+        label="Note (leave blank to clear)",
+        style=discord.TextStyle.paragraph,
+        max_length=NOTE_LIMIT,
+        required=False,
+    )
+
+    def __init__(self, study: Study, attempt_id: int):
+        super().__init__()
+        self.study = study
+        self.attempt_id = attempt_id
+        self.note.default = study.note(attempt_id)
+
+    async def on_submit(self, interaction: discord.Interaction):
+        # the attempt may have been undone while the form was open
+        saved = self.study.set_note(
+            interaction.user.id, self.attempt_id, self.note.value
+        )
+        if not saved:
+            text = NOT_YOUR_ATTEMPT
+        elif self.note.value.strip():
+            text = "Saved. You'll see it when you next log this problem."
+        else:
+            text = "Note cleared."
+        await interaction.response.send_message(text, ephemeral=True)
+
+
+def _written_lines(written: Written, *, explanation: bool = True) -> list[str]:
+    attempt = written.attempt
+    when = f"{attempt.local_date.isoformat()}, {attempt.result.value}"
+    lines = []
+    if written.note:
+        lines.append(f"📝 Note ({when}): {written.note}")
+    if explanation and written.approach:
+        lines += [
+            f"💬 Explanation ({when}): {written.approach}",
+            f"Time {written.time_complexity}, space {written.space_complexity}",
+        ]
+    return lines
+
+
 class ExplainButton(
     discord.ui.DynamicItem[discord.ui.Button], template=r"explain:(?P<id>[0-9]+)"
 ):
@@ -88,6 +145,7 @@ class ExplainButton(
     async def from_custom_id(cls, interaction, item, match):
         return cls(int(match["id"]))
 
+    @reports_errors
     async def callback(self, interaction: discord.Interaction):
         cog = interaction.client.get_cog(StudyCog.__name__)
         await cog.open_explanation(interaction, self.attempt_id)
@@ -121,18 +179,31 @@ class StudyCog(commands.Cog):
         self.bot = bot
         self.study = bot.study
         self.daily = bot.daily
+        # context menus can't be declared with a decorator inside a class
+        self.log_link = app_commands.ContextMenu(
+            name="Log LeetCode problem", callback=self.log_message
+        )
 
     async def cog_load(self):
-        self.bot.add_dynamic_items(ExplainButton)
+        self.bot.add_dynamic_items(ExplainButton, *ITEMS)
+        self.bot.tree.add_command(self.log_link)
+
+    async def cog_unload(self):
+        self.bot.tree.remove_command(self.log_link.name, type=self.log_link.type)
 
     @app_commands.command(name="log", description="Record an attempt at a problem")
-    @app_commands.describe(problem="Problem number or title", result="How it went")
+    @app_commands.describe(
+        problem="Problem number or title",
+        result="How it went",
+        note="A private reminder for next time",
+    )
     @app_commands.choices(result=RESULT_CHOICES)
     async def log(
         self,
         interaction: discord.Interaction,
         problem: str,
         result: app_commands.Choice[str],
+        note: app_commands.Range[str, 0, NOTE_LIMIT] | None = None,
     ):
         found = self.bot.bank.parse(problem)
         if found is None:
@@ -151,18 +222,101 @@ class StudyCog(commands.Cog):
             Result(result.value),
             _now(),
             default_tz=self.daily.server_timezone(server_id) or "UTC",
+            note=note,
         )
-        extras = {}
-        if server_id is not None:  # there is nobody to explain to in direct messages
-            view = discord.ui.View(timeout=None)
-            view.add_item(ExplainButton(attempt.id))
-            extras["view"] = view
-        await interaction.response.send_message(
-            f"Logged {self._label(found.number)} as {attempt.result.value}. "
-            f"Due for review on {due.isoformat()}.",
-            ephemeral=True,
-            **extras,
+        await self._reply_logged(interaction, attempt, due, "Logged")
+
+    async def tap(
+        self, interaction: discord.Interaction, number: int, result: Result
+    ):
+        """Answer a press of a result button, which anyone who can see it may press."""
+        if self.bot.bank.find(number) is None:
+            await send_private(interaction, [UNKNOWN_PROBLEM])
+            return
+        server_id = interaction.guild_id
+        attempt, due, outcome = self.study.tap(
+            interaction.user.id,
+            server_id,
+            number,
+            result,
+            _now(),
+            default_tz=self.daily.server_timezone(server_id) or "UTC",
         )
+        verb = {"new": "Logged", "same": "Already logged", "changed": "Changed"}
+        await self._reply_logged(interaction, attempt, due, verb[outcome])
+
+    async def _reply_logged(
+        self, interaction: discord.Interaction, attempt: Attempt, due, verb: str
+    ):
+        link = "to" if verb == "Changed" else "as"
+        lines = [
+            f"{verb} {self._label(attempt.problem)} {link} {attempt.result.value}. "
+            f"Due for review on {due.isoformat()}."
+        ]
+        # the latest of each kind, which may come from different attempts
+        before = self.study.written(
+            attempt.member_id, attempt.problem, before=attempt.id
+        )
+        noted = next((w for w in before if w.note), None)
+        explained = next((w for w in before if w.approach), None)
+        if before:
+            lines.append("**Last time**")
+        if noted:
+            lines += _written_lines(noted, explanation=noted is explained)
+        if explained and explained is not noted:
+            lines += _written_lines(replace(explained, note=None))
+        buttons = [NoteButton(attempt.id)]
+        if interaction.guild_id is not None:  # nobody to explain to in direct messages
+            buttons.append(ExplainButton(attempt.id))
+        await send_private(interaction, lines, view=view_of(*buttons))
+
+    async def log_message(
+        self, interaction: discord.Interaction, message: discord.Message
+    ):
+        """Open the LeetCode problem a message links to."""
+        texts = [message.content]
+        for embed in message.embeds:  # the daily post's link is only in its embed
+            texts += [embed.url or "", embed.title or "", embed.description or ""]
+        problem = self.bot.bank.in_text("\n".join(texts))
+        if problem is None:
+            await send_private(
+                interaction, ["I found no LeetCode problem I know in that message."]
+            )
+            return
+        await open_problem(interaction, problem)
+
+    async def open_problem(self, interaction: discord.Interaction, number: int):
+        await open_problem(interaction, self.bot.bank.find(number))
+
+    async def open_note(self, interaction: discord.Interaction, attempt_id: int):
+        attempt = self.study.attempt(attempt_id)
+        if attempt is None or attempt.member_id != interaction.user.id:
+            await send_private(interaction, [NOT_YOUR_ATTEMPT])
+            return
+        await interaction.response.send_modal(NoteModal(self.study, attempt_id))
+
+    @app_commands.command(name="notes", description="What you wrote about a problem")
+    @app_commands.describe(problem="Problem number or title")
+    async def notes(self, interaction: discord.Interaction, problem: str):
+        found = self.bot.bank.parse(problem)
+        written = (
+            self.study.written(interaction.user.id, found.number) if found else []
+        )
+        if not written:
+            await send_private(interaction, ["You have nothing saved for that."])
+            return
+        lines = [f"**{self._label(found.number)}**"]
+        for item in written[:NOTES_SHOWN]:
+            lines += _written_lines(item)
+        if len(written) > NOTES_SHOWN:
+            lines.append(f"{len(written) - NOTES_SHOWN} older not shown.")
+        await send_private(interaction, lines)
+
+    @notes.autocomplete("problem")
+    async def notes_autocomplete(
+        self, interaction: discord.Interaction, current: str
+    ) -> list[app_commands.Choice[str]]:
+        return await self.problem_autocomplete(interaction, current)
 
     @log.autocomplete("problem")
     async def problem_autocomplete(
@@ -179,6 +333,7 @@ class StudyCog(commands.Cog):
     async def review(self, interaction: discord.Interaction):
         member_id, now = interaction.user.id, _now()
         due = self.study.due(member_id, now)
+        extras = {}
         if due:
             shown = due[:REVIEW_LIMIT]
             header = f"Due for review: {len(due)}"
@@ -189,11 +344,18 @@ class StudyCog(commands.Cog):
                 f"• {self._label(d.problem)} (due {d.due.isoformat()})" for d in shown
             ]
             text = "\n".join(lines)
+            known = [
+                (problem, f"due {d.due.isoformat()}")
+                for d in shown
+                if (problem := self.bot.bank.find(d.problem))
+            ]
+            if known:
+                extras["view"] = view_of(PickSelect.of(known))
         elif next_due := self.study.next_due(member_id, now):
             text = f"Nothing is due. Your next review is on {next_due.isoformat()}."
         else:
             text = "You haven't logged any problems yet. Start with /log."
-        await interaction.response.send_message(text, ephemeral=True)
+        await interaction.response.send_message(text, ephemeral=True, **extras)
 
     @app_commands.command(name="undo", description="Remove your most recent attempt")
     async def undo(self, interaction: discord.Interaction):
@@ -206,7 +368,8 @@ class StudyCog(commands.Cog):
 
         await interaction.response.send_message(
             f"Remove your latest attempt? {self._label(attempt.problem)}, "
-            f"{attempt.result.value} on {attempt.local_date.isoformat()}.",
+            f"{attempt.result.value} on {attempt.local_date.isoformat()}. "
+            "Its note and saved explanation go too; a posted explanation stays.",
             view=ConfirmUndo(self.study, attempt.id),
             ephemeral=True,
         )
@@ -264,6 +427,11 @@ class StudyCog(commands.Cog):
             return
 
         attempt, problem = found
+        member_id, server_id = interaction.user.id, interaction.guild_id
+        # saved first, so a refused post doesn't lose what they typed
+        self.study.save_explanation(
+            member_id, attempt_id, approach, time_complexity, space_complexity
+        )
         content = explanation_message(
             interaction.user.display_name,
             problem,
@@ -289,6 +457,7 @@ class StudyCog(commands.Cog):
             except discord.HTTPException:
                 reply = interaction.followup.send
             else:
+                self.study.mark_explained(member_id, attempt_id, server_id, _now())
                 await interaction.followup.send(
                     f"Posted in <#{daily.message_id}>.", ephemeral=True
                 )
@@ -299,6 +468,8 @@ class StudyCog(commands.Cog):
         except discord.HTTPException:
             # Discord may count length differently from us and refuse the message
             await reply(POST_REFUSED, ephemeral=True)
+        else:
+            self.study.mark_explained(member_id, attempt_id, server_id, _now())
 
     def _explainable(
         self, member_id: int, attempt_id: int

@@ -2,15 +2,32 @@
 
 ADHD fueled project to help bring data structures and algorithm questions/resources into discords
 
+Solve problems on LeetCode, tap how it went, and Sierra brings each one back for
+review before you forget it. Run `/today` to see what to do now, or `/help`.
+
 ## commands
 
 Practice. Replies about your own history are visible only to you.
 
-- `/log problem result`: record how a problem went (solved, struggled or failed)
-  and get its next review date. In a server, the reply has an **Explain** button
+- `/today`: reviews that are due, your next path problem and today's daily problem
+- `/path`: 102 free problems in order, by pattern, and how far you are
+- `/pattern name`: how to spot and use a pattern, and its problems
+- `/practice [minutes]`: a problem with a countdown, then an interview checklist.
+  Picks a due review first, then something from a weak pattern
+- `/log problem result [note]`: record how a problem went (solved, struggled or
+  failed) and get its next review date. You can also press the **Solved**,
+  **Struggled** and **Failed** buttons wherever a problem is shown, or right-click
+  a message with a LeetCode link and choose Apps, **Log LeetCode problem**. A
+  second press within a minute corrects the first. In a server, the reply has an **Explain** button
   that shares your approach and complexity, hidden behind spoiler tags.
 - `/review`: your problems due for review, most overdue first (up to 10)
-- `/undo`: remove your most recent attempt, after a confirmation
+- `/notes problem`: the notes and explanations you saved for a problem. The latest
+  are also shown after you log that problem again
+- `/undo`: remove your most recent attempt, after a confirmation, with its note and
+  saved explanation. One already posted in a server stays there
+- `/stats`: your pattern ranks, how due reviews went, and badges
+- `/remind time` and `/remind off`: a direct message at that time, only on days when
+  reviews are due and you haven't studied
 - `/streak`: your current and longest streak of study days
 - `/timezone zone`: set the timezone your dates are counted in. Until you do, it
   is the daily problem timezone of the server where you first record something,
@@ -29,6 +46,11 @@ Daily problem (servers only):
 The daily problem is a free easy or medium algorithms problem, posted with a
 discussion thread. If the bot is offline at the set time, it posts when it comes
 back that same day.
+
+- `/quest`: this week's team goal. Everyone's study days, due reviews and
+  explanations in this server add up, at most 5 points each a day. With three or
+  more taking part, Monday's daily post says how the week went. Only the total is
+  shown, but in a very small group you could work out someone's share.
 
 Lookup:
 
@@ -102,6 +124,12 @@ Study history and daily problem settings live in one SQLite file, `sierra.db`
 next to `sierra.py`. To keep it somewhere else, set `SIERRA_DB` to a file path,
 in `.env` or as an environment variable. The folder must already exist, and a
 relative path starts from the folder you run the bot in.
+
+Notes and explanations are stored there as plain text, readable by whoever runs the
+bot. A copy is saved in `backups/` every day and the newest 7 are kept, so undone
+text can remain there for a week. Before an upgrade that changes the file, another
+copy named `before-upgrade-...` is saved and kept. Copy `backups/` to another machine
+now and then: it doesn't help if the disk is lost.
 
 The file is created on first run and is not committed to git. Keep it on storage
 that survives restarts: if it is lost, so is everyone's history. To back it up,

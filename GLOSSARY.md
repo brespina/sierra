@@ -40,8 +40,36 @@ The one problem a server is given on a calendar day in its own timezone.
 _Avoid_: Daily challenge, LeetCode daily
 
 **Explanation**:
-A member's own account of their approach and its time and space complexity, shared with the server.
+A member's own account of their approach and its time and space complexity, shared with the server and saved with the attempt.
 _Avoid_: Solution, answer
+
+**Note**:
+A member's private text saved with one attempt.
+
+**Due Review**:
+A review made on or after the problem's due date.
+
+**Practice Session**:
+One timed run at a problem. Only its attempt is recorded.
+
+**Interview Checklist**:
+The habits a member checks after a practice session, the same for every problem.
+
+### The path
+
+**Path**:
+The ordered list of free problems the bot recommends.
+_Avoid_: Roadmap, list
+
+**Pattern**:
+A technique shared by a group of path problems. Naming it spoils the problem.
+_Avoid_: Topic, tag
+
+**Guide**:
+The bot's own writing about a pattern.
+
+**Pattern Rank**:
+How far a member's problems in a pattern have climbed the review ladder: New, Learning, Familiar or Solid. It can fall.
 
 ### System design practice
 
@@ -58,6 +86,15 @@ One time a member worked through a design prompt and scored themselves against i
 _Avoid_: Mock, attempt
 
 ### Habit
+
+**Quest**:
+A server's shared weekly goal. Its total is public to the server and its shares are not.
+
+**Badge**:
+A milestone computed from a member's history, held once reached.
+
+**Reminder**:
+An opt-in daily direct message about due problems.
 
 **Study Day**:
 A calendar day, in the member's timezone, on which a member recorded at least one attempt or design session.

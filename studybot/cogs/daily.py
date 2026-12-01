@@ -9,6 +9,7 @@ import discord
 from discord import app_commands
 from discord.ext import commands, tasks
 
+from studybot.cogs.components import result_view
 from studybot.cogs.problems import build_embed
 from studybot.cogs.study import timezone_choices
 from studybot.daily import Pending
@@ -34,6 +35,7 @@ class DailyCog(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
         self.daily = bot.daily
+        self.progress = bot.progress
         # sent but not yet recorded: (server, day) -> (channel, message). It lives
         # only in memory, so a restart before the record succeeds sends again.
         self._unrecorded: dict[tuple[int, date], tuple[int, int]] = {}
@@ -142,11 +144,26 @@ class DailyCog(commands.Cog):
         channel = self.bot.get_channel(item.channel_id)
         if channel is None:
             channel = await self.bot.fetch_channel(item.channel_id)
-        message = await channel.send(embed=build_embed(problem))
+        message = await channel.send(
+            content=self._recap(item),
+            embed=build_embed(problem),
+            view=result_view(problem.number),
+            allowed_mentions=discord.AllowedMentions.none(),
+        )
         # noted before anything else can fail, so this run never sends the day again
         self._unrecorded[item.server_id, item.day] = (channel.id, message.id)
         self._record(item.server_id, item.day)
         await message.create_thread(name=f"Daily: {problem.title}"[:100])
+
+    def _recap(self, item: Pending) -> str | None:
+        """Mondays look back at the quest, in the same message so it is sent once."""
+        if item.day.weekday() != 0:
+            return None
+        try:
+            return self.progress.recap(item.server_id, item.day)
+        except Exception:
+            log.exception("Quest recap failed for server %s", item.server_id)
+            return None
 
     def _record(self, server_id: int, day: date) -> None:
         """Mark a sent problem posted, keeping it to try again if that fails."""
