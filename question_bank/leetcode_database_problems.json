@@ -1,5 +1,471 @@
 {
+  "user_name": "",
+  "num_solved": 0,
+  "num_total": 323,
+  "ac_easy": 0,
+  "ac_medium": 0,
+  "ac_hard": 0,
   "stat_status_pairs": [
+    {
+      "stat": {
+        "question_id": 4227,
+        "question__article__live": null,
+        "question__article__slug": null,
+        "question__article__has_video_solution": null,
+        "question__title": "Find Users with Persistent Behavior Patterns",
+        "question__title_slug": "find-users-with-persistent-behavior-patterns",
+        "question__hide": false,
+        "total_acs": 10104,
+        "total_submitted": 20554,
+        "frontend_question_id": 3832,
+        "is_new_question": false
+      },
+      "status": null,
+      "difficulty": {
+        "level": 3
+      },
+      "paid_only": false,
+      "is_favor": false,
+      "frequency": 0,
+      "progress": 0
+    },
+    {
+      "stat": {
+        "question_id": 4208,
+        "question__article__live": null,
+        "question__article__slug": null,
+        "question__article__has_video_solution": null,
+        "question__title": "Find Emotionally Consistent Users",
+        "question__title_slug": "find-emotionally-consistent-users",
+        "question__hide": false,
+        "total_acs": 13731,
+        "total_submitted": 24279,
+        "frontend_question_id": 3808,
+        "is_new_question": false
+      },
+      "status": null,
+      "difficulty": {
+        "level": 2
+      },
+      "paid_only": false,
+      "is_favor": false,
+      "frequency": 0,
+      "progress": 0
+    },
+    {
+      "stat": {
+        "question_id": 4195,
+        "question__article__live": null,
+        "question__article__slug": null,
+        "question__article__has_video_solution": null,
+        "question__title": "Find Users with High Token Usage",
+        "question__title_slug": "find-users-with-high-token-usage",
+        "question__hide": false,
+        "total_acs": 24893,
+        "total_submitted": 41495,
+        "frontend_question_id": 3793,
+        "is_new_question": false
+      },
+      "status": null,
+      "difficulty": {
+        "level": 1
+      },
+      "paid_only": false,
+      "is_favor": false,
+      "frequency": 0,
+      "progress": 0
+    },
+    {
+      "stat": {
+        "question_id": 4169,
+        "question__article__live": null,
+        "question__article__slug": null,
+        "question__article__has_video_solution": null,
+        "question__title": "Most Common Course Pairs",
+        "question__title_slug": "most-common-course-pairs",
+        "question__hide": false,
+        "total_acs": 9712,
+        "total_submitted": 16702,
+        "frontend_question_id": 3764,
+        "is_new_question": false
+      },
+      "status": null,
+      "difficulty": {
+        "level": 3
+      },
+      "paid_only": false,
+      "is_favor": false,
+      "frequency": 0,
+      "progress": 0
+    },
+    {
+      "stat": {
+        "question_id": 4103,
+        "question__article__live": null,
+        "question__article__slug": null,
+        "question__article__has_video_solution": null,
+        "question__title": "Find Churn Risk Customers",
+        "question__title_slug": "find-churn-risk-customers",
+        "question__hide": false,
+        "total_acs": 14475,
+        "total_submitted": 28003,
+        "frontend_question_id": 3716,
+        "is_new_question": false
+      },
+      "status": null,
+      "difficulty": {
+        "level": 2
+      },
+      "paid_only": false,
+      "is_favor": false,
+      "frequency": 0,
+      "progress": 0
+    },
+    {
+      "stat": {
+        "question_id": 4091,
+        "question__article__live": null,
+        "question__article__slug": null,
+        "question__article__has_video_solution": null,
+        "question__title": "Find Golden Hour Customers",
+        "question__title_slug": "find-golden-hour-customers",
+        "question__hide": false,
+        "total_acs": 14880,
+        "total_submitted": 39911,
+        "frontend_question_id": 3705,
+        "is_new_question": false
+      },
+      "status": null,
+      "difficulty": {
+        "level": 2
+      },
+      "paid_only": false,
+      "is_favor": false,
+      "frequency": 0,
+      "progress": 0
+    },
+    {
+      "stat": {
+        "question_id": 4043,
+        "question__article__live": null,
+        "question__article__slug": null,
+        "question__article__has_video_solution": null,
+        "question__title": "Find Zombie Sessions",
+        "question__title_slug": "find-zombie-sessions",
+        "question__hide": false,
+        "total_acs": 13228,
+        "total_submitted": 23977,
+        "frontend_question_id": 3673,
+        "is_new_question": false
+      },
+      "status": null,
+      "difficulty": {
+        "level": 3
+      },
+      "paid_only": false,
+      "is_favor": false,
+      "frequency": 0,
+      "progress": 0
+    },
+    {
+      "stat": {
+        "question_id": 4025,
+        "question__article__live": null,
+        "question__article__slug": null,
+        "question__article__has_video_solution": null,
+        "question__title": "Find Loyal Customers",
+        "question__title_slug": "find-loyal-customers",
+        "question__hide": false,
+        "total_acs": 21622,
+        "total_submitted": 32843,
+        "frontend_question_id": 3657,
+        "is_new_question": false
+      },
+      "status": null,
+      "difficulty": {
+        "level": 2
+      },
+      "paid_only": false,
+      "is_favor": false,
+      "frequency": 0,
+      "progress": 0
+    },
+    {
+      "stat": {
+        "question_id": 3996,
+        "question__article__live": null,
+        "question__article__slug": null,
+        "question__article__has_video_solution": null,
+        "question__title": "Find Books with Polarized Opinions",
+        "question__title_slug": "find-books-with-polarized-opinions",
+        "question__hide": false,
+        "total_acs": 17763,
+        "total_submitted": 36646,
+        "frontend_question_id": 3642,
+        "is_new_question": false
+      },
+      "status": null,
+      "difficulty": {
+        "level": 2
+      },
+      "paid_only": false,
+      "is_favor": false,
+      "frequency": 0,
+      "progress": 0
+    },
+    {
+      "stat": {
+        "question_id": 3971,
+        "question__article__live": null,
+        "question__article__slug": null,
+        "question__article__has_video_solution": null,
+        "question__title": "Find Stores with Inventory Imbalance",
+        "question__title_slug": "find-stores-with-inventory-imbalance",
+        "question__hide": false,
+        "total_acs": 16100,
+        "total_submitted": 29634,
+        "frontend_question_id": 3626,
+        "is_new_question": false
+      },
+      "status": null,
+      "difficulty": {
+        "level": 2
+      },
+      "paid_only": false,
+      "is_favor": false,
+      "frequency": 0,
+      "progress": 0
+    },
+    {
+      "stat": {
+        "question_id": 3961,
+        "question__article__live": null,
+        "question__article__slug": null,
+        "question__article__has_video_solution": null,
+        "question__title": "Find Students with Study Spiral Pattern",
+        "question__title_slug": "find-students-with-study-spiral-pattern",
+        "question__hide": false,
+        "total_acs": 7566,
+        "total_submitted": 33847,
+        "frontend_question_id": 3617,
+        "is_new_question": false
+      },
+      "status": null,
+      "difficulty": {
+        "level": 3
+      },
+      "paid_only": false,
+      "is_favor": false,
+      "frequency": 0,
+      "progress": 0
+    },
+    {
+      "stat": {
+        "question_id": 3943,
+        "question__article__live": null,
+        "question__article__slug": null,
+        "question__article__has_video_solution": null,
+        "question__title": "Find Overbooked Employees",
+        "question__title_slug": "find-overbooked-employees",
+        "question__hide": false,
+        "total_acs": 19064,
+        "total_submitted": 40108,
+        "frontend_question_id": 3611,
+        "is_new_question": false
+      },
+      "status": null,
+      "difficulty": {
+        "level": 2
+      },
+      "paid_only": false,
+      "is_favor": false,
+      "frequency": 0,
+      "progress": 0
+    },
+    {
+      "stat": {
+        "question_id": 3942,
+        "question__article__live": null,
+        "question__article__slug": null,
+        "question__article__has_video_solution": null,
+        "question__title": "Find Drivers with Improved Fuel Efficiency",
+        "question__title_slug": "find-drivers-with-improved-fuel-efficiency",
+        "question__hide": false,
+        "total_acs": 19175,
+        "total_submitted": 37100,
+        "frontend_question_id": 3601,
+        "is_new_question": false
+      },
+      "status": null,
+      "difficulty": {
+        "level": 2
+      },
+      "paid_only": false,
+      "is_favor": false,
+      "frequency": 0,
+      "progress": 0
+    },
+    {
+      "stat": {
+        "question_id": 3932,
+        "question__article__live": null,
+        "question__article__slug": null,
+        "question__article__has_video_solution": null,
+        "question__title": "Find COVID Recovery Patients",
+        "question__title_slug": "find-covid-recovery-patients",
+        "question__hide": false,
+        "total_acs": 22539,
+        "total_submitted": 47712,
+        "frontend_question_id": 3586,
+        "is_new_question": false
+      },
+      "status": null,
+      "difficulty": {
+        "level": 2
+      },
+      "paid_only": false,
+      "is_favor": false,
+      "frequency": 0,
+      "progress": 0
+    },
+    {
+      "stat": {
+        "question_id": 3921,
+        "question__article__live": null,
+        "question__article__slug": null,
+        "question__article__has_video_solution": null,
+        "question__title": "Find Consistently Improving Employees",
+        "question__title_slug": "find-consistently-improving-employees",
+        "question__hide": false,
+        "total_acs": 22466,
+        "total_submitted": 37062,
+        "frontend_question_id": 3580,
+        "is_new_question": false
+      },
+      "status": null,
+      "difficulty": {
+        "level": 2
+      },
+      "paid_only": false,
+      "is_favor": false,
+      "frequency": 0,
+      "progress": 0
+    },
+    {
+      "stat": {
+        "question_id": 3910,
+        "question__article__live": null,
+        "question__article__slug": null,
+        "question__article__has_video_solution": null,
+        "question__title": "Find Books with No Available Copies",
+        "question__title_slug": "find-books-with-no-available-copies",
+        "question__hide": false,
+        "total_acs": 36719,
+        "total_submitted": 64290,
+        "frontend_question_id": 3570,
+        "is_new_question": false
+      },
+      "status": null,
+      "difficulty": {
+        "level": 1
+      },
+      "paid_only": false,
+      "is_favor": false,
+      "frequency": 0,
+      "progress": 0
+    },
+    {
+      "stat": {
+        "question_id": 3898,
+        "question__article__live": null,
+        "question__article__slug": null,
+        "question__article__has_video_solution": null,
+        "question__title": "Seasonal Sales Analysis",
+        "question__title_slug": "seasonal-sales-analysis",
+        "question__hide": false,
+        "total_acs": 25492,
+        "total_submitted": 38561,
+        "frontend_question_id": 3564,
+        "is_new_question": false
+      },
+      "status": null,
+      "difficulty": {
+        "level": 2
+      },
+      "paid_only": false,
+      "is_favor": false,
+      "frequency": 0,
+      "progress": 0
+    },
+    {
+      "stat": {
+        "question_id": 3891,
+        "question__article__live": null,
+        "question__article__slug": null,
+        "question__article__has_video_solution": null,
+        "question__title": "Find Category Recommendation Pairs",
+        "question__title_slug": "find-category-recommendation-pairs",
+        "question__hide": false,
+        "total_acs": 17805,
+        "total_submitted": 26148,
+        "frontend_question_id": 3554,
+        "is_new_question": false
+      },
+      "status": null,
+      "difficulty": {
+        "level": 3
+      },
+      "paid_only": false,
+      "is_favor": false,
+      "frequency": 0,
+      "progress": 0
+    },
+    {
+      "stat": {
+        "question_id": 3865,
+        "question__article__live": null,
+        "question__article__slug": null,
+        "question__article__has_video_solution": null,
+        "question__title": "Find Product Recommendation Pairs",
+        "question__title_slug": "find-product-recommendation-pairs",
+        "question__hide": false,
+        "total_acs": 25843,
+        "total_submitted": 39740,
+        "frontend_question_id": 3521,
+        "is_new_question": false
+      },
+      "status": null,
+      "difficulty": {
+        "level": 2
+      },
+      "paid_only": false,
+      "is_favor": false,
+      "frequency": 0,
+      "progress": 0
+    },
+    {
+      "stat": {
+        "question_id": 3848,
+        "question__article__live": null,
+        "question__article__slug": null,
+        "question__article__has_video_solution": null,
+        "question__title": "Analyze Subscription Conversion ",
+        "question__title_slug": "analyze-subscription-conversion",
+        "question__hide": false,
+        "total_acs": 35851,
+        "total_submitted": 50387,
+        "frontend_question_id": 3497,
+        "is_new_question": false
+      },
+      "status": null,
+      "difficulty": {
+        "level": 2
+      },
+      "paid_only": false,
+      "is_favor": false,
+      "frequency": 0,
+      "progress": 0
+    },
     {
       "stat": {
         "question_id": 3828,
@@ -9,13 +475,15 @@
         "question__title": "Analyze Organization Hierarchy",
         "question__title_slug": "analyze-organization-hierarchy",
         "question__hide": false,
-        "total_acs": 547,
-        "total_submitted": 737,
+        "total_acs": 14191,
+        "total_submitted": 22293,
         "frontend_question_id": 3482,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -30,13 +498,15 @@
         "question__title": "DNA Pattern Recognition ",
         "question__title_slug": "dna-pattern-recognition",
         "question__hide": false,
-        "total_acs": 1975,
-        "total_submitted": 2241,
+        "total_acs": 37941,
+        "total_submitted": 44019,
         "frontend_question_id": 3475,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -51,13 +521,15 @@
         "question__title": "Find Products with Valid Serial Numbers",
         "question__title_slug": "find-products-with-valid-serial-numbers",
         "question__hide": false,
-        "total_acs": 2920,
-        "total_submitted": 3440,
+        "total_acs": 32186,
+        "total_submitted": 112682,
         "frontend_question_id": 3465,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -72,13 +544,15 @@
         "question__title": "Find Invalid IP Addresses",
         "question__title_slug": "find-invalid-ip-addresses",
         "question__hide": false,
-        "total_acs": 1665,
-        "total_submitted": 2607,
+        "total_acs": 19310,
+        "total_submitted": 37882,
         "frontend_question_id": 3451,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -93,13 +567,15 @@
         "question__title": "Find Valid Emails",
         "question__title_slug": "find-valid-emails",
         "question__hide": false,
-        "total_acs": 4999,
-        "total_submitted": 8059,
+        "total_acs": 45503,
+        "total_submitted": 101529,
         "frontend_question_id": 3436,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -114,13 +590,15 @@
         "question__title": "Find Students Who Improved",
         "question__title_slug": "find-students-who-improved",
         "question__hide": false,
-        "total_acs": 4176,
-        "total_submitted": 8637,
+        "total_acs": 41743,
+        "total_submitted": 80618,
         "frontend_question_id": 3421,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -135,13 +613,15 @@
         "question__title": "Find Products with Three Consecutive Digits ",
         "question__title_slug": "find-products-with-three-consecutive-digits",
         "question__hide": false,
-        "total_acs": 763,
-        "total_submitted": 916,
+        "total_acs": 2540,
+        "total_submitted": 3164,
         "frontend_question_id": 3415,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -156,13 +636,15 @@
         "question__title": "Find Circular Gift Exchange Chains",
         "question__title_slug": "find-circular-gift-exchange-chains",
         "question__hide": false,
-        "total_acs": 351,
-        "total_submitted": 612,
+        "total_acs": 1064,
+        "total_submitted": 2086,
         "frontend_question_id": 3401,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -177,13 +659,15 @@
         "question__title": "Longest Team Pass Streak",
         "question__title_slug": "longest-team-pass-streak",
         "question__hide": false,
-        "total_acs": 373,
-        "total_submitted": 858,
+        "total_acs": 1279,
+        "total_submitted": 3143,
         "frontend_question_id": 3390,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -198,13 +682,15 @@
         "question__title": "Team Dominance by Pass Success",
         "question__title_slug": "team-dominance-by-pass-success",
         "question__hide": false,
-        "total_acs": 657,
-        "total_submitted": 809,
+        "total_acs": 1775,
+        "total_submitted": 2452,
         "frontend_question_id": 3384,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -219,13 +705,15 @@
         "question__title": "First Letter Capitalization II",
         "question__title_slug": "first-letter-capitalization-ii",
         "question__hide": false,
-        "total_acs": 3203,
-        "total_submitted": 4144,
+        "total_acs": 13701,
+        "total_submitted": 44926,
         "frontend_question_id": 3374,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -240,13 +728,15 @@
         "question__title": "First Letter Capitalization",
         "question__title_slug": "first-letter-capitalization",
         "question__hide": false,
-        "total_acs": 593,
-        "total_submitted": 662,
+        "total_acs": 1574,
+        "total_submitted": 1809,
         "frontend_question_id": 3368,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -261,13 +751,15 @@
         "question__title": "Books with NULL Ratings",
         "question__title_slug": "books-with-null-ratings",
         "question__hide": false,
-        "total_acs": 1736,
-        "total_submitted": 1868,
+        "total_acs": 4234,
+        "total_submitted": 5174,
         "frontend_question_id": 3358,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -282,13 +774,15 @@
         "question__title": "Second Highest Salary II",
         "question__title_slug": "second-highest-salary-ii",
         "question__hide": false,
-        "total_acs": 1404,
-        "total_submitted": 1567,
+        "total_acs": 3584,
+        "total_submitted": 4139,
         "frontend_question_id": 3338,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -303,13 +797,15 @@
         "question__title": "Find Cities in Each State II",
         "question__title_slug": "find-cities-in-each-state-ii",
         "question__hide": false,
-        "total_acs": 1029,
-        "total_submitted": 1441,
+        "total_acs": 2496,
+        "total_submitted": 3756,
         "frontend_question_id": 3328,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -324,13 +820,15 @@
         "question__title": "Premier League Table Ranking III",
         "question__title_slug": "premier-league-table-ranking-iii",
         "question__hide": false,
-        "total_acs": 1003,
-        "total_submitted": 1381,
+        "total_acs": 2446,
+        "total_submitted": 3450,
         "frontend_question_id": 3322,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -345,13 +843,15 @@
         "question__title": "Find Top Performing Driver",
         "question__title_slug": "find-top-performing-driver",
         "question__hide": false,
-        "total_acs": 1278,
-        "total_submitted": 2526,
+        "total_acs": 2961,
+        "total_submitted": 6055,
         "frontend_question_id": 3308,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -366,13 +866,15 @@
         "question__title": "Calculate Product Final Price",
         "question__title_slug": "calculate-product-final-price",
         "question__hide": false,
-        "total_acs": 1444,
-        "total_submitted": 1794,
+        "total_acs": 3313,
+        "total_submitted": 4229,
         "frontend_question_id": 3293,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -387,13 +889,15 @@
         "question__title": "Find Candidates for Data Scientist Position II",
         "question__title_slug": "find-candidates-for-data-scientist-position-ii",
         "question__hide": false,
-        "total_acs": 1150,
-        "total_submitted": 2620,
+        "total_acs": 2538,
+        "total_submitted": 5803,
         "frontend_question_id": 3278,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -408,13 +912,15 @@
         "question__title": "Find Overlapping Shifts II",
         "question__title_slug": "find-overlapping-shifts-ii",
         "question__hide": false,
-        "total_acs": 723,
-        "total_submitted": 1210,
+        "total_acs": 1516,
+        "total_submitted": 2653,
         "frontend_question_id": 3268,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -429,13 +935,15 @@
         "question__title": "Find Overlapping Shifts",
         "question__title_slug": "find-overlapping-shifts",
         "question__hide": false,
-        "total_acs": 1267,
-        "total_submitted": 2022,
+        "total_acs": 2865,
+        "total_submitted": 4995,
         "frontend_question_id": 3262,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -450,13 +958,15 @@
         "question__title": "Premier League Table Ranking II",
         "question__title_slug": "premier-league-table-ranking-ii",
         "question__hide": false,
-        "total_acs": 1106,
-        "total_submitted": 1835,
+        "total_acs": 2369,
+        "total_submitted": 4244,
         "frontend_question_id": 3252,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -471,13 +981,15 @@
         "question__title": "Premier League Table Ranking",
         "question__title_slug": "premier-league-table-ranking",
         "question__hide": false,
-        "total_acs": 2126,
-        "total_submitted": 2583,
+        "total_acs": 4254,
+        "total_submitted": 5419,
         "frontend_question_id": 3246,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -492,13 +1004,15 @@
         "question__title": "CEO Subordinate Hierarchy",
         "question__title_slug": "ceo-subordinate-hierarchy",
         "question__hide": false,
-        "total_acs": 901,
-        "total_submitted": 1238,
+        "total_acs": 1829,
+        "total_submitted": 2583,
         "frontend_question_id": 3236,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -513,13 +1027,15 @@
         "question__title": "Customer Purchasing Behavior Analysis",
         "question__title_slug": "customer-purchasing-behavior-analysis",
         "question__hide": false,
-        "total_acs": 1352,
-        "total_submitted": 3636,
+        "total_acs": 3420,
+        "total_submitted": 9422,
         "frontend_question_id": 3230,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -534,13 +1050,15 @@
         "question__title": "Odd and Even Transactions",
         "question__title_slug": "odd-and-even-transactions",
         "question__hide": false,
-        "total_acs": 14217,
-        "total_submitted": 20301,
+        "total_acs": 47957,
+        "total_submitted": 69804,
         "frontend_question_id": 3220,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -555,13 +1073,15 @@
         "question__title": "Year on Year Growth Rate",
         "question__title_slug": "year-on-year-growth-rate",
         "question__hide": false,
-        "total_acs": 1540,
-        "total_submitted": 2933,
+        "total_acs": 4109,
+        "total_submitted": 7932,
         "frontend_question_id": 3214,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -576,13 +1096,15 @@
         "question__title": "Bitwise User Permissions Analysis",
         "question__title_slug": "bitwise-user-permissions-analysis",
         "question__hide": false,
-        "total_acs": 1207,
-        "total_submitted": 1291,
+        "total_acs": 2490,
+        "total_submitted": 2691,
         "frontend_question_id": 3204,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -597,13 +1119,15 @@
         "question__title": "Find Cities in Each State",
         "question__title_slug": "find-cities-in-each-state",
         "question__hide": false,
-        "total_acs": 2308,
-        "total_submitted": 2778,
+        "total_acs": 4362,
+        "total_submitted": 5482,
         "frontend_question_id": 3198,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -618,13 +1142,15 @@
         "question__title": "Find Top Scoring Students II",
         "question__title_slug": "find-top-scoring-students-ii",
         "question__hide": false,
-        "total_acs": 1480,
-        "total_submitted": 3861,
+        "total_acs": 2660,
+        "total_submitted": 6595,
         "frontend_question_id": 3188,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -639,13 +1165,15 @@
         "question__title": "Find Top Scoring Students",
         "question__title_slug": "find-top-scoring-students",
         "question__hide": false,
-        "total_acs": 1792,
-        "total_submitted": 3591,
+        "total_acs": 3429,
+        "total_submitted": 6818,
         "frontend_question_id": 3182,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -660,13 +1188,15 @@
         "question__title": "Second Day Verification",
         "question__title_slug": "second-day-verification",
         "question__hide": false,
-        "total_acs": 2345,
-        "total_submitted": 3440,
+        "total_acs": 4286,
+        "total_submitted": 6405,
         "frontend_question_id": 3172,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -681,13 +1211,15 @@
         "question__title": "Calculate Parking Fees and Duration",
         "question__title_slug": "calculate-parking-fees-and-duration",
         "question__hide": false,
-        "total_acs": 1605,
-        "total_submitted": 3022,
+        "total_acs": 3044,
+        "total_submitted": 5732,
         "frontend_question_id": 3166,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -702,13 +1234,15 @@
         "question__title": "Employee Task Duration and Concurrent Tasks",
         "question__title_slug": "employee-task-duration-and-concurrent-tasks",
         "question__hide": false,
-        "total_acs": 1008,
-        "total_submitted": 2163,
+        "total_acs": 1935,
+        "total_submitted": 4957,
         "frontend_question_id": 3156,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -723,13 +1257,15 @@
         "question__title": "Invalid Tweets II",
         "question__title_slug": "invalid-tweets-ii",
         "question__hide": false,
-        "total_acs": 2537,
-        "total_submitted": 2923,
+        "total_acs": 4471,
+        "total_submitted": 5249,
         "frontend_question_id": 3150,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -744,13 +1280,15 @@
         "question__title": "Consecutive Available Seats II",
         "question__title_slug": "consecutive-available-seats-ii",
         "question__hide": false,
-        "total_acs": 1696,
-        "total_submitted": 2930,
+        "total_acs": 3269,
+        "total_submitted": 5867,
         "frontend_question_id": 3140,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -765,13 +1303,15 @@
         "question__title": "Server Utilization Time",
         "question__title_slug": "server-utilization-time",
         "question__hide": false,
-        "total_acs": 1802,
-        "total_submitted": 2941,
+        "total_acs": 3204,
+        "total_submitted": 5232,
         "frontend_question_id": 3126,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -786,13 +1326,15 @@
         "question__title": "Find Longest Calls",
         "question__title_slug": "find-longest-calls",
         "question__hide": false,
-        "total_acs": 1739,
-        "total_submitted": 2791,
+        "total_acs": 3494,
+        "total_submitted": 5461,
         "frontend_question_id": 3124,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -807,13 +1349,15 @@
         "question__title": "Friday Purchase III ",
         "question__title_slug": "friday-purchase-iii",
         "question__hide": false,
-        "total_acs": 1505,
-        "total_submitted": 2653,
+        "total_acs": 2705,
+        "total_submitted": 4858,
         "frontend_question_id": 3118,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -828,13 +1372,15 @@
         "question__title": "Find Trending Hashtags II ",
         "question__title_slug": "find-trending-hashtags-ii",
         "question__hide": false,
-        "total_acs": 1026,
-        "total_submitted": 1577,
+        "total_acs": 1830,
+        "total_submitted": 2753,
         "frontend_question_id": 3103,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -849,13 +1395,15 @@
         "question__title": "Find Bursty Behavior",
         "question__title_slug": "find-bursty-behavior",
         "question__hide": false,
-        "total_acs": 1513,
-        "total_submitted": 3810,
+        "total_acs": 2785,
+        "total_submitted": 7283,
         "frontend_question_id": 3089,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -870,13 +1418,15 @@
         "question__title": "Find Trending Hashtags",
         "question__title_slug": "find-trending-hashtags",
         "question__hide": false,
-        "total_acs": 1800,
-        "total_submitted": 2911,
+        "total_acs": 3120,
+        "total_submitted": 5041,
         "frontend_question_id": 3087,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -891,13 +1441,15 @@
         "question__title": "Calculate Trapping Rain Water",
         "question__title_slug": "calculate-trapping-rain-water",
         "question__hide": false,
-        "total_acs": 1153,
-        "total_submitted": 1403,
+        "total_acs": 1930,
+        "total_submitted": 2347,
         "frontend_question_id": 3061,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -912,13 +1464,15 @@
         "question__title": "User Activities within Time Bounds",
         "question__title_slug": "user-activities-within-time-bounds",
         "question__hide": false,
-        "total_acs": 1569,
-        "total_submitted": 3964,
+        "total_acs": 2737,
+        "total_submitted": 6443,
         "frontend_question_id": 3060,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -933,13 +1487,15 @@
         "question__title": "Find All Unique Email Domains",
         "question__title_slug": "find-all-unique-email-domains",
         "question__hide": false,
-        "total_acs": 2828,
-        "total_submitted": 4040,
+        "total_acs": 4715,
+        "total_submitted": 6682,
         "frontend_question_id": 3059,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -954,13 +1510,15 @@
         "question__title": "Friends With No Mutual Friends",
         "question__title_slug": "friends-with-no-mutual-friends",
         "question__hide": false,
-        "total_acs": 2008,
-        "total_submitted": 4128,
+        "total_acs": 3428,
+        "total_submitted": 6999,
         "frontend_question_id": 3058,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -975,13 +1533,15 @@
         "question__title": "Employees Project Allocation",
         "question__title_slug": "employees-project-allocation",
         "question__hide": false,
-        "total_acs": 1660,
-        "total_submitted": 2422,
+        "total_acs": 2785,
+        "total_submitted": 4095,
         "frontend_question_id": 3057,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -996,13 +1556,15 @@
         "question__title": "Snaps Analysis",
         "question__title_slug": "snaps-analysis",
         "question__hide": false,
-        "total_acs": 2295,
-        "total_submitted": 3922,
+        "total_acs": 3942,
+        "total_submitted": 6708,
         "frontend_question_id": 3056,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1017,13 +1579,15 @@
         "question__title": "Top Percentile Fraud",
         "question__title_slug": "top-percentile-fraud",
         "question__hide": false,
-        "total_acs": 2171,
-        "total_submitted": 3699,
+        "total_acs": 3696,
+        "total_submitted": 6445,
         "frontend_question_id": 3055,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1038,13 +1602,15 @@
         "question__title": "Viewers Turned Streamers",
         "question__title_slug": "viewers-turned-streamers",
         "question__hide": false,
-        "total_acs": 3183,
-        "total_submitted": 7345,
+        "total_acs": 4715,
+        "total_submitted": 10905,
         "frontend_question_id": 2995,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1059,13 +1625,15 @@
         "question__title": "Friday Purchases II ",
         "question__title_slug": "friday-purchases-ii",
         "question__hide": false,
-        "total_acs": 1834,
-        "total_submitted": 2405,
+        "total_acs": 2951,
+        "total_submitted": 3984,
         "frontend_question_id": 2994,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1080,13 +1648,15 @@
         "question__title": "Friday Purchases I",
         "question__title_slug": "friday-purchases-i",
         "question__hide": false,
-        "total_acs": 2833,
-        "total_submitted": 3499,
+        "total_acs": 4785,
+        "total_submitted": 5918,
         "frontend_question_id": 2993,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1101,13 +1671,15 @@
         "question__title": "Top Three Wineries ",
         "question__title_slug": "top-three-wineries",
         "question__hide": false,
-        "total_acs": 2243,
-        "total_submitted": 3938,
+        "total_acs": 4072,
+        "total_submitted": 7519,
         "frontend_question_id": 2991,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1122,13 +1694,15 @@
         "question__title": "Loan Types",
         "question__title_slug": "loan-types",
         "question__hide": false,
-        "total_acs": 4276,
-        "total_submitted": 6712,
+        "total_acs": 6779,
+        "total_submitted": 10506,
         "frontend_question_id": 2990,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1143,13 +1717,15 @@
         "question__title": "Class Performance",
         "question__title_slug": "class-performance",
         "question__hide": false,
-        "total_acs": 4198,
-        "total_submitted": 4685,
+        "total_acs": 6544,
+        "total_submitted": 7383,
         "frontend_question_id": 2989,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1164,13 +1740,15 @@
         "question__title": "Manager of the Largest Department",
         "question__title_slug": "manager-of-the-largest-department",
         "question__hide": false,
-        "total_acs": 3173,
-        "total_submitted": 3940,
+        "total_acs": 5091,
+        "total_submitted": 6279,
         "frontend_question_id": 2988,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1185,13 +1763,15 @@
         "question__title": "Find Expensive Cities",
         "question__title_slug": "find-expensive-cities",
         "question__hide": false,
-        "total_acs": 4103,
-        "total_submitted": 5125,
+        "total_acs": 6475,
+        "total_submitted": 8393,
         "frontend_question_id": 2987,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1206,13 +1786,15 @@
         "question__title": "Find Third Transaction",
         "question__title_slug": "find-third-transaction",
         "question__hide": false,
-        "total_acs": 2965,
-        "total_submitted": 5532,
+        "total_acs": 4861,
+        "total_submitted": 8998,
         "frontend_question_id": 2986,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1227,13 +1809,15 @@
         "question__title": "Calculate Compressed Mean",
         "question__title_slug": "calculate-compressed-mean",
         "question__hide": false,
-        "total_acs": 3972,
-        "total_submitted": 4495,
+        "total_acs": 6326,
+        "total_submitted": 7352,
         "frontend_question_id": 2985,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1248,13 +1832,15 @@
         "question__title": "Find Peak Calling Hours for Each City",
         "question__title_slug": "find-peak-calling-hours-for-each-city",
         "question__hide": false,
-        "total_acs": 2700,
-        "total_submitted": 4353,
+        "total_acs": 4427,
+        "total_submitted": 7219,
         "frontend_question_id": 2984,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1269,13 +1855,15 @@
         "question__title": "Binary Tree Nodes",
         "question__title_slug": "binary-tree-nodes",
         "question__hide": false,
-        "total_acs": 2705,
-        "total_submitted": 3400,
+        "total_acs": 4301,
+        "total_submitted": 5523,
         "frontend_question_id": 3054,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1290,13 +1878,15 @@
         "question__title": "Classifying Triangles by Lengths",
         "question__title_slug": "classifying-triangles-by-lengths",
         "question__hide": false,
-        "total_acs": 2598,
-        "total_submitted": 5130,
+        "total_acs": 4389,
+        "total_submitted": 8549,
         "frontend_question_id": 3053,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1311,13 +1901,15 @@
         "question__title": "Maximize Items",
         "question__title_slug": "maximize-items",
         "question__hide": false,
-        "total_acs": 1331,
-        "total_submitted": 1781,
+        "total_acs": 2308,
+        "total_submitted": 3115,
         "frontend_question_id": 3052,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1332,13 +1924,15 @@
         "question__title": "Find Candidates for Data Scientist Position",
         "question__title_slug": "find-candidates-for-data-scientist-position",
         "question__hide": false,
-        "total_acs": 3744,
-        "total_submitted": 4934,
+        "total_acs": 6155,
+        "total_submitted": 8114,
         "frontend_question_id": 3051,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1353,13 +1947,15 @@
         "question__title": "Pizza Toppings Cost Analysis",
         "question__title_slug": "pizza-toppings-cost-analysis",
         "question__hide": false,
-        "total_acs": 2286,
-        "total_submitted": 3370,
+        "total_acs": 4226,
+        "total_submitted": 6095,
         "frontend_question_id": 3050,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1374,13 +1970,15 @@
         "question__title": "Symmetric Coordinates",
         "question__title_slug": "symmetric-coordinates",
         "question__hide": false,
-        "total_acs": 2146,
-        "total_submitted": 5249,
+        "total_acs": 3487,
+        "total_submitted": 8516,
         "frontend_question_id": 2978,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1395,13 +1993,15 @@
         "question__title": "Market Analysis III",
         "question__title_slug": "market-analysis-iii",
         "question__hide": false,
-        "total_acs": 2810,
-        "total_submitted": 6761,
+        "total_acs": 4518,
+        "total_submitted": 10676,
         "frontend_question_id": 2922,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1416,13 +2016,15 @@
         "question__title": "Calculate Orders Within Each Interval",
         "question__title_slug": "calculate-orders-within-each-interval",
         "question__hide": false,
-        "total_acs": 3048,
-        "total_submitted": 4486,
+        "total_acs": 4700,
+        "total_submitted": 6972,
         "frontend_question_id": 2893,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1437,13 +2039,15 @@
         "question__title": "Rolling Average Steps",
         "question__title_slug": "rolling-average-steps",
         "question__hide": false,
-        "total_acs": 3457,
-        "total_submitted": 4950,
+        "total_acs": 6169,
+        "total_submitted": 8904,
         "frontend_question_id": 2854,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1458,13 +2062,15 @@
         "question__title": "Highest Salaries Difference",
         "question__title_slug": "highest-salaries-difference",
         "question__hide": false,
-        "total_acs": 4376,
-        "total_submitted": 5914,
+        "total_acs": 6649,
+        "total_submitted": 9080,
         "frontend_question_id": 2853,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1479,13 +2085,15 @@
         "question__title": "Total Traveled Distance",
         "question__title_slug": "total-traveled-distance",
         "question__hide": false,
-        "total_acs": 4186,
-        "total_submitted": 5413,
+        "total_acs": 6383,
+        "total_submitted": 8319,
         "frontend_question_id": 2837,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1500,13 +2108,15 @@
         "question__title": "Election Results",
         "question__title_slug": "election-results",
         "question__hide": false,
-        "total_acs": 3169,
-        "total_submitted": 4642,
+        "total_acs": 4721,
+        "total_submitted": 7063,
         "frontend_question_id": 2820,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1521,13 +2131,15 @@
         "question__title": "Status of Flight Tickets",
         "question__title_slug": "status-of-flight-tickets",
         "question__hide": false,
-        "total_acs": 2534,
-        "total_submitted": 3236,
+        "total_acs": 4062,
+        "total_submitted": 5068,
         "frontend_question_id": 2793,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1542,13 +2154,15 @@
         "question__title": "Flight Occupancy and Waitlist Analysis",
         "question__title_slug": "flight-occupancy-and-waitlist-analysis",
         "question__hide": false,
-        "total_acs": 3639,
-        "total_submitted": 9510,
+        "total_acs": 5419,
+        "total_submitted": 13869,
         "frontend_question_id": 2783,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1563,13 +2177,15 @@
         "question__title": "Count Occurrences in Text",
         "question__title_slug": "count-occurrences-in-text",
         "question__hide": false,
-        "total_acs": 7859,
-        "total_submitted": 14136,
+        "total_acs": 13175,
+        "total_submitted": 24283,
         "frontend_question_id": 2738,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1584,13 +2200,15 @@
         "question__title": "Popularity Percentage",
         "question__title_slug": "popularity-percentage",
         "question__hide": false,
-        "total_acs": 2646,
-        "total_submitted": 4839,
+        "total_acs": 4333,
+        "total_submitted": 8097,
         "frontend_question_id": 2720,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1605,13 +2223,15 @@
         "question__title": "Consecutive Transactions with Increasing Amounts",
         "question__title_slug": "consecutive-transactions-with-increasing-amounts",
         "question__hide": false,
-        "total_acs": 4093,
-        "total_submitted": 12110,
+        "total_acs": 6138,
+        "total_submitted": 17293,
         "frontend_question_id": 2701,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1626,13 +2246,15 @@
         "question__title": "Customers with Maximum Number of Transactions on Consecutive Days",
         "question__title_slug": "customers-with-maximum-number-of-transactions-on-consecutive-days",
         "question__hide": false,
-        "total_acs": 2265,
-        "total_submitted": 5558,
+        "total_acs": 3575,
+        "total_submitted": 8367,
         "frontend_question_id": 2752,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1647,13 +2269,15 @@
         "question__title": "Find Active Users",
         "question__title_slug": "find-active-users",
         "question__hide": false,
-        "total_acs": 4473,
-        "total_submitted": 10079,
+        "total_acs": 6547,
+        "total_submitted": 14453,
         "frontend_question_id": 2688,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1668,13 +2292,15 @@
         "question__title": "Bikes Last Time Used ",
         "question__title_slug": "bikes-last-time-used",
         "question__hide": false,
-        "total_acs": 4917,
-        "total_submitted": 6051,
+        "total_acs": 7047,
+        "total_submitted": 8733,
         "frontend_question_id": 2687,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1689,13 +2315,15 @@
         "question__title": "Immediate Food Delivery III",
         "question__title_slug": "immediate-food-delivery-iii",
         "question__hide": false,
-        "total_acs": 4376,
-        "total_submitted": 6312,
+        "total_acs": 6417,
+        "total_submitted": 9084,
         "frontend_question_id": 2686,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1710,13 +2338,15 @@
         "question__title": "Count Artist Occurrences On Spotify Ranking List",
         "question__title_slug": "count-artist-occurrences-on-spotify-ranking-list",
         "question__hide": false,
-        "total_acs": 4649,
-        "total_submitted": 6276,
+        "total_acs": 6623,
+        "total_submitted": 8920,
         "frontend_question_id": 2669,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1731,13 +2361,15 @@
         "question__title": "Find Latest Salaries",
         "question__title_slug": "find-latest-salaries",
         "question__hide": false,
-        "total_acs": 5121,
-        "total_submitted": 6867,
+        "total_acs": 7373,
+        "total_submitted": 9824,
         "frontend_question_id": 2668,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1752,13 +2384,15 @@
         "question__title": "Concatenate the Name and the Profession",
         "question__title_slug": "concatenate-the-name-and-the-profession",
         "question__hide": false,
-        "total_acs": 5629,
-        "total_submitted": 7169,
+        "total_acs": 7650,
+        "total_submitted": 9480,
         "frontend_question_id": 2504,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1773,13 +2407,15 @@
         "question__title": "Merge Overlapping Events in the Same Hall",
         "question__title_slug": "merge-overlapping-events-in-the-same-hall",
         "question__hide": false,
-        "total_acs": 2397,
-        "total_submitted": 6970,
+        "total_acs": 3511,
+        "total_submitted": 9112,
         "frontend_question_id": 2494,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1794,13 +2430,15 @@
         "question__title": "Form a Chemical Bond",
         "question__title_slug": "form-a-chemical-bond",
         "question__hide": false,
-        "total_acs": 5909,
-        "total_submitted": 7523,
+        "total_acs": 7913,
+        "total_submitted": 9842,
         "frontend_question_id": 2480,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1815,13 +2453,15 @@
         "question__title": "Customers With Strictly Increasing Purchases",
         "question__title_slug": "customers-with-strictly-increasing-purchases",
         "question__hide": false,
-        "total_acs": 4387,
-        "total_submitted": 9185,
+        "total_acs": 6551,
+        "total_submitted": 12993,
         "frontend_question_id": 2474,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1836,13 +2476,15 @@
         "question__title": "Employees With Deductions",
         "question__title_slug": "employees-with-deductions",
         "question__hide": false,
-        "total_acs": 5758,
-        "total_submitted": 13732,
+        "total_acs": 7916,
+        "total_submitted": 18346,
         "frontend_question_id": 2394,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1857,13 +2499,15 @@
         "question__title": "Change Null Values in a Table to the Previous Value",
         "question__title_slug": "change-null-values-in-a-table-to-the-previous-value",
         "question__hide": false,
-        "total_acs": 5493,
-        "total_submitted": 10670,
+        "total_acs": 7300,
+        "total_submitted": 14125,
         "frontend_question_id": 2388,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1878,13 +2522,15 @@
         "question__title": "Sort the Olympic Table",
         "question__title_slug": "sort-the-olympic-table",
         "question__hide": false,
-        "total_acs": 7485,
-        "total_submitted": 9424,
+        "total_acs": 9527,
+        "total_submitted": 11996,
         "frontend_question_id": 2377,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1899,13 +2545,15 @@
         "question__title": "Calculate the Influence of Each Salesperson",
         "question__title_slug": "calculate-the-influence-of-each-salesperson",
         "question__hide": false,
-        "total_acs": 6632,
-        "total_submitted": 7923,
+        "total_acs": 8564,
+        "total_submitted": 10208,
         "frontend_question_id": 2372,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1920,13 +2568,15 @@
         "question__title": "Generate the Invoice",
         "question__title_slug": "generate-the-invoice",
         "question__hide": false,
-        "total_acs": 4528,
-        "total_submitted": 5944,
+        "total_acs": 5991,
+        "total_submitted": 7836,
         "frontend_question_id": 2362,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1941,13 +2591,15 @@
         "question__title": "Number of Unique Subjects Taught by Each Teacher",
         "question__title_slug": "number-of-unique-subjects-taught-by-each-teacher",
         "question__hide": false,
-        "total_acs": 329926,
-        "total_submitted": 369507,
+        "total_acs": 623784,
+        "total_submitted": 697516,
         "frontend_question_id": 2356,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -1962,13 +2614,15 @@
         "question__title": "Compute the Rank as a Percentage",
         "question__title_slug": "compute-the-rank-as-a-percentage",
         "question__hide": false,
-        "total_acs": 6082,
-        "total_submitted": 17905,
+        "total_acs": 7915,
+        "total_submitted": 23316,
         "frontend_question_id": 2346,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -1983,13 +2637,15 @@
         "question__title": "All the Matches of the League",
         "question__title_slug": "all-the-matches-of-the-league",
         "question__hide": false,
-        "total_acs": 9626,
-        "total_submitted": 10895,
+        "total_acs": 12193,
+        "total_submitted": 13803,
         "frontend_question_id": 2339,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2004,13 +2660,15 @@
         "question__title": "Product Sales Analysis V",
         "question__title_slug": "product-sales-analysis-v",
         "question__hide": false,
-        "total_acs": 8937,
-        "total_submitted": 12707,
+        "total_acs": 11296,
+        "total_submitted": 15919,
         "frontend_question_id": 2329,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2025,13 +2683,15 @@
         "question__title": "Product Sales Analysis IV",
         "question__title_slug": "product-sales-analysis-iv",
         "question__hide": false,
-        "total_acs": 9215,
-        "total_submitted": 12227,
+        "total_acs": 12070,
+        "total_submitted": 15856,
         "frontend_question_id": 2324,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2046,13 +2706,15 @@
         "question__title": "The First Day of the Maximum Recorded Degree in Each City",
         "question__title_slug": "the-first-day-of-the-maximum-recorded-degree-in-each-city",
         "question__hide": false,
-        "total_acs": 6952,
-        "total_submitted": 9528,
+        "total_acs": 8931,
+        "total_submitted": 12116,
         "frontend_question_id": 2314,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2067,13 +2729,15 @@
         "question__title": "Arrange Table by Gender",
         "question__title_slug": "arrange-table-by-gender",
         "question__hide": false,
-        "total_acs": 7145,
-        "total_submitted": 10176,
+        "total_acs": 9108,
+        "total_submitted": 12797,
         "frontend_question_id": 2308,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2088,13 +2752,15 @@
         "question__title": "Tasks Count in the Weekend",
         "question__title_slug": "tasks-count-in-the-weekend",
         "question__hide": false,
-        "total_acs": 7623,
-        "total_submitted": 9284,
+        "total_acs": 9816,
+        "total_submitted": 11997,
         "frontend_question_id": 2298,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2109,13 +2775,15 @@
         "question__title": "Products With Three or More Orders in Two Consecutive Years",
         "question__title_slug": "products-with-three-or-more-orders-in-two-consecutive-years",
         "question__hide": false,
-        "total_acs": 8694,
-        "total_submitted": 21683,
+        "total_acs": 11283,
+        "total_submitted": 27570,
         "frontend_question_id": 2292,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2130,13 +2798,15 @@
         "question__title": "Dynamic Unpivoting of a Table",
         "question__title_slug": "dynamic-unpivoting-of-a-table",
         "question__hide": false,
-        "total_acs": 1180,
-        "total_submitted": 1738,
+        "total_acs": 1654,
+        "total_submitted": 2368,
         "frontend_question_id": 2253,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2151,13 +2821,15 @@
         "question__title": "Dynamic Pivoting of a Table",
         "question__title_slug": "dynamic-pivoting-of-a-table",
         "question__hide": false,
-        "total_acs": 1855,
-        "total_submitted": 3266,
+        "total_acs": 2407,
+        "total_submitted": 4141,
         "frontend_question_id": 2252,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2172,13 +2844,15 @@
         "question__title": "Number of Times a Driver Was a Passenger",
         "question__title_slug": "number-of-times-a-driver-was-a-passenger",
         "question__hide": false,
-        "total_acs": 9512,
-        "total_submitted": 13213,
+        "total_acs": 11904,
+        "total_submitted": 16602,
         "frontend_question_id": 2238,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2193,13 +2867,15 @@
         "question__title": "The Users That Are Eligible for Discount",
         "question__title_slug": "the-users-that-are-eligible-for-discount",
         "question__hide": false,
-        "total_acs": 6369,
-        "total_submitted": 12571,
+        "total_acs": 7940,
+        "total_submitted": 15571,
         "frontend_question_id": 2230,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2214,13 +2890,15 @@
         "question__title": "Users With Two Purchases Within Seven Days",
         "question__title_slug": "users-with-two-purchases-within-seven-days",
         "question__hide": false,
-        "total_acs": 9987,
-        "total_submitted": 21833,
+        "total_acs": 12876,
+        "total_submitted": 27257,
         "frontend_question_id": 2228,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2235,13 +2913,15 @@
         "question__title": "The Number of Users That Are Eligible for Discount",
         "question__title_slug": "the-number-of-users-that-are-eligible-for-discount",
         "question__hide": false,
-        "total_acs": 7256,
-        "total_submitted": 14315,
+        "total_acs": 9016,
+        "total_submitted": 17769,
         "frontend_question_id": 2205,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2256,13 +2936,15 @@
         "question__title": "Finding the Topic of Each Post",
         "question__title_slug": "finding-the-topic-of-each-post",
         "question__hide": false,
-        "total_acs": 4266,
-        "total_submitted": 8526,
+        "total_acs": 5761,
+        "total_submitted": 11371,
         "frontend_question_id": 2199,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2277,13 +2959,15 @@
         "question__title": "The Change in Global Rankings",
         "question__title_slug": "the-change-in-global-rankings",
         "question__hide": false,
-        "total_acs": 7548,
-        "total_submitted": 12423,
+        "total_acs": 9542,
+        "total_submitted": 15650,
         "frontend_question_id": 2175,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2298,13 +2982,15 @@
         "question__title": "Longest Winning Streak",
         "question__title_slug": "longest-winning-streak",
         "question__hide": false,
-        "total_acs": 6082,
-        "total_submitted": 11344,
+        "total_acs": 8392,
+        "total_submitted": 15328,
         "frontend_question_id": 2173,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2319,13 +3005,15 @@
         "question__title": "Order Two Columns Independently",
         "question__title_slug": "order-two-columns-independently",
         "question__hide": false,
-        "total_acs": 9118,
-        "total_submitted": 15016,
+        "total_acs": 11374,
+        "total_submitted": 18349,
         "frontend_question_id": 2159,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2340,13 +3028,15 @@
         "question__title": "The Number of Passengers in Each Bus II",
         "question__title_slug": "the-number-of-passengers-in-each-bus-ii",
         "question__hide": false,
-        "total_acs": 3420,
-        "total_submitted": 8600,
+        "total_acs": 4217,
+        "total_submitted": 10377,
         "frontend_question_id": 2153,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2361,13 +3051,15 @@
         "question__title": "The Number of Passengers in Each Bus I",
         "question__title_slug": "the-number-of-passengers-in-each-bus-i",
         "question__hide": false,
-        "total_acs": 10428,
-        "total_submitted": 21331,
+        "total_acs": 12627,
+        "total_submitted": 25644,
         "frontend_question_id": 2142,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2382,13 +3074,15 @@
         "question__title": "Build the Equation",
         "question__title_slug": "build-the-equation",
         "question__hide": false,
-        "total_acs": 3159,
-        "total_submitted": 5618,
+        "total_acs": 4054,
+        "total_submitted": 7054,
         "frontend_question_id": 2118,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2403,13 +3097,15 @@
         "question__title": "The Airport With the Most Traffic",
         "question__title_slug": "the-airport-with-the-most-traffic",
         "question__hide": false,
-        "total_acs": 10129,
-        "total_submitted": 14222,
+        "total_acs": 12645,
+        "total_submitted": 17566,
         "frontend_question_id": 2112,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2424,13 +3120,15 @@
         "question__title": "Drop Type 1 Orders for Customers With Type 0 Orders",
         "question__title_slug": "drop-type-1-orders-for-customers-with-type-0-orders",
         "question__hide": false,
-        "total_acs": 12718,
-        "total_submitted": 14589,
+        "total_acs": 15252,
+        "total_submitted": 17612,
         "frontend_question_id": 2084,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2445,13 +3143,15 @@
         "question__title": "The Number of Rich Customers",
         "question__title_slug": "the-number-of-rich-customers",
         "question__hide": false,
-        "total_acs": 26487,
-        "total_submitted": 34172,
+        "total_acs": 32400,
+        "total_submitted": 41877,
         "frontend_question_id": 2082,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2466,13 +3166,15 @@
         "question__title": "The Winner University",
         "question__title_slug": "the-winner-university",
         "question__hide": false,
-        "total_acs": 12990,
-        "total_submitted": 17262,
+        "total_acs": 15543,
+        "total_submitted": 20597,
         "frontend_question_id": 2072,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2487,13 +3189,15 @@
         "question__title": "Account Balance",
         "question__title_slug": "account-balance",
         "question__hide": false,
-        "total_acs": 11104,
-        "total_submitted": 13502,
+        "total_acs": 13476,
+        "total_submitted": 16490,
         "frontend_question_id": 2066,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2508,13 +3212,15 @@
         "question__title": "The Category of Each Member in the Store",
         "question__title_slug": "the-category-of-each-member-in-the-store",
         "question__hide": false,
-        "total_acs": 9312,
-        "total_submitted": 13217,
+        "total_acs": 11383,
+        "total_submitted": 16184,
         "frontend_question_id": 2051,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2529,13 +3235,15 @@
         "question__title": "Accepted Candidates From the Interviews",
         "question__title_slug": "accepted-candidates-from-the-interviews",
         "question__hide": false,
-        "total_acs": 13149,
-        "total_submitted": 16722,
+        "total_acs": 17499,
+        "total_submitted": 22314,
         "frontend_question_id": 2041,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2550,13 +3258,15 @@
         "question__title": "Low-Quality Problems",
         "question__title_slug": "low-quality-problems",
         "question__hide": false,
-        "total_acs": 13815,
-        "total_submitted": 16344,
+        "total_acs": 16368,
+        "total_submitted": 19630,
         "frontend_question_id": 2026,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2571,13 +3281,15 @@
         "question__title": "Number of Accounts That Did Not Stream",
         "question__title_slug": "number-of-accounts-that-did-not-stream",
         "question__hide": false,
-        "total_acs": 12106,
-        "total_submitted": 16769,
+        "total_acs": 14607,
+        "total_submitted": 20286,
         "frontend_question_id": 2020,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2592,13 +3304,15 @@
         "question__title": "The Number of Seniors and Juniors to Join the Company II",
         "question__title_slug": "the-number-of-seniors-and-juniors-to-join-the-company-ii",
         "question__hide": false,
-        "total_acs": 6483,
-        "total_submitted": 10100,
+        "total_acs": 7756,
+        "total_submitted": 11700,
         "frontend_question_id": 2010,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2613,13 +3327,15 @@
         "question__title": "The Number of Seniors and Juniors to Join the Company",
         "question__title_slug": "the-number-of-seniors-and-juniors-to-join-the-company",
         "question__hide": false,
-        "total_acs": 9669,
-        "total_submitted": 21600,
+        "total_acs": 11425,
+        "total_submitted": 24436,
         "frontend_question_id": 2004,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2634,13 +3350,15 @@
         "question__title": "Count the Number of Experiments",
         "question__title_slug": "count-the-number-of-experiments",
         "question__hide": false,
-        "total_acs": 8343,
-        "total_submitted": 17042,
+        "total_acs": 10392,
+        "total_submitted": 21145,
         "frontend_question_id": 1990,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2655,13 +3373,15 @@
         "question__title": "Find Cutoff Score for Each School",
         "question__title_slug": "find-cutoff-score-for-each-school",
         "question__hide": false,
-        "total_acs": 12539,
-        "total_submitted": 18754,
+        "total_acs": 14560,
+        "total_submitted": 21716,
         "frontend_question_id": 1988,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2676,13 +3396,15 @@
         "question__title": "Employees Whose Manager Left the Company",
         "question__title_slug": "employees-whose-manager-left-the-company",
         "question__hide": false,
-        "total_acs": 221867,
-        "total_submitted": 454020,
+        "total_acs": 441022,
+        "total_submitted": 895418,
         "frontend_question_id": 1978,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -2697,13 +3419,15 @@
         "question__title": "First and Last Call On the Same Day",
         "question__title_slug": "first-and-last-call-on-the-same-day",
         "question__hide": false,
-        "total_acs": 10828,
-        "total_submitted": 21278,
+        "total_acs": 13014,
+        "total_submitted": 25472,
         "frontend_question_id": 1972,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2718,13 +3442,15 @@
         "question__title": "Employees With Missing Information",
         "question__title_slug": "employees-with-missing-information",
         "question__hide": false,
-        "total_acs": 143173,
-        "total_submitted": 196797,
+        "total_acs": 204271,
+        "total_submitted": 276193,
         "frontend_question_id": 1965,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -2739,13 +3465,15 @@
         "question__title": "All the Pairs With the Maximum Number of Common Followers",
         "question__title_slug": "all-the-pairs-with-the-maximum-number-of-common-followers",
         "question__hide": false,
-        "total_acs": 12926,
-        "total_submitted": 18691,
+        "total_acs": 14858,
+        "total_submitted": 21286,
         "frontend_question_id": 1951,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2760,13 +3488,15 @@
         "question__title": "Strong Friendship",
         "question__title_slug": "strong-friendship",
         "question__hide": false,
-        "total_acs": 14084,
-        "total_submitted": 25882,
+        "total_acs": 17502,
+        "total_submitted": 32009,
         "frontend_question_id": 1949,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2781,13 +3511,15 @@
         "question__title": "Users That Actively Request Confirmation Messages",
         "question__title_slug": "users-that-actively-request-confirmation-messages",
         "question__hide": false,
-        "total_acs": 12740,
-        "total_submitted": 22546,
+        "total_acs": 15056,
+        "total_submitted": 26480,
         "frontend_question_id": 1939,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2802,13 +3534,15 @@
         "question__title": "Confirmation Rate",
         "question__title_slug": "confirmation-rate",
         "question__hide": false,
-        "total_acs": 385798,
-        "total_submitted": 635740,
+        "total_acs": 720352,
+        "total_submitted": 1139667,
         "frontend_question_id": 1934,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -2823,13 +3557,15 @@
         "question__title": "Leetcodify Similar Friends",
         "question__title_slug": "leetcodify-similar-friends",
         "question__hide": false,
-        "total_acs": 6627,
-        "total_submitted": 15592,
+        "total_acs": 8228,
+        "total_submitted": 18868,
         "frontend_question_id": 1919,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2844,13 +3580,15 @@
         "question__title": "Leetcodify Friends Recommendations",
         "question__title_slug": "leetcodify-friends-recommendations",
         "question__hide": false,
-        "total_acs": 7622,
-        "total_submitted": 27497,
+        "total_acs": 9463,
+        "total_submitted": 32504,
         "frontend_question_id": 1917,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2865,13 +3603,15 @@
         "question__title": "Count Salary Categories",
         "question__title_slug": "count-salary-categories",
         "question__hide": false,
-        "total_acs": 186481,
-        "total_submitted": 302567,
+        "total_acs": 369402,
+        "total_submitted": 558757,
         "frontend_question_id": 1907,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -2886,13 +3626,15 @@
         "question__title": "Page Recommendations II",
         "question__title_slug": "page-recommendations-ii",
         "question__hide": false,
-        "total_acs": 8670,
-        "total_submitted": 19554,
+        "total_acs": 11046,
+        "total_submitted": 23995,
         "frontend_question_id": 1892,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2907,13 +3649,15 @@
         "question__title": "The Latest Login in 2020",
         "question__title_slug": "the-latest-login-in-2020",
         "question__hide": false,
-        "total_acs": 108078,
-        "total_submitted": 139659,
+        "total_acs": 171733,
+        "total_submitted": 221757,
         "frontend_question_id": 1890,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -2928,13 +3672,15 @@
         "question__title": "Group Employees of the Same Salary",
         "question__title_slug": "group-employees-of-the-same-salary",
         "question__hide": false,
-        "total_acs": 13584,
-        "total_submitted": 20372,
+        "total_acs": 15996,
+        "total_submitted": 24538,
         "frontend_question_id": 1875,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2949,13 +3695,15 @@
         "question__title": "Calculate Special Bonus",
         "question__title_slug": "calculate-special-bonus",
         "question__hide": false,
-        "total_acs": 279575,
-        "total_submitted": 486856,
+        "total_acs": 383741,
+        "total_submitted": 668072,
         "frontend_question_id": 1873,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -2970,13 +3718,15 @@
         "question__title": "Orders With Maximum Quantity Above Average",
         "question__title_slug": "orders-with-maximum-quantity-above-average",
         "question__hide": false,
-        "total_acs": 17829,
-        "total_submitted": 25193,
+        "total_acs": 20212,
+        "total_submitted": 28682,
         "frontend_question_id": 1867,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -2991,13 +3741,15 @@
         "question__title": "Convert Date Format",
         "question__title_slug": "convert-date-format",
         "question__hide": false,
-        "total_acs": 14476,
-        "total_submitted": 16914,
+        "total_acs": 16582,
+        "total_submitted": 19600,
         "frontend_question_id": 1853,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3012,13 +3764,15 @@
         "question__title": "Suspicious Bank Accounts",
         "question__title_slug": "suspicious-bank-accounts",
         "question__hide": false,
-        "total_acs": 13073,
-        "total_submitted": 29079,
+        "total_acs": 15801,
+        "total_submitted": 35835,
         "frontend_question_id": 1843,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3033,13 +3787,15 @@
         "question__title": "League Statistics",
         "question__title_slug": "league-statistics",
         "question__hide": false,
-        "total_acs": 14914,
-        "total_submitted": 27930,
+        "total_acs": 16979,
+        "total_submitted": 31793,
         "frontend_question_id": 1841,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3054,13 +3810,15 @@
         "question__title": "Maximum Transaction Each Day",
         "question__title_slug": "maximum-transaction-each-day",
         "question__hide": false,
-        "total_acs": 23757,
-        "total_submitted": 28878,
+        "total_acs": 29503,
+        "total_submitted": 35774,
         "frontend_question_id": 1831,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3075,13 +3833,15 @@
         "question__title": "Find Customers With Positive Revenue this Year",
         "question__title_slug": "find-customers-with-positive-revenue-this-year",
         "question__hide": false,
-        "total_acs": 30994,
-        "total_submitted": 35370,
+        "total_acs": 39112,
+        "total_submitted": 44672,
         "frontend_question_id": 1821,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3096,13 +3856,15 @@
         "question__title": "Find Interview Candidates",
         "question__title_slug": "find-interview-candidates",
         "question__hide": false,
-        "total_acs": 17256,
-        "total_submitted": 28379,
+        "total_acs": 20292,
+        "total_submitted": 33347,
         "frontend_question_id": 1811,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3117,13 +3879,15 @@
         "question__title": "Ad-Free Sessions",
         "question__title_slug": "ad-free-sessions",
         "question__hide": false,
-        "total_acs": 17641,
-        "total_submitted": 30111,
+        "total_acs": 20333,
+        "total_submitted": 34357,
         "frontend_question_id": 1809,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3138,13 +3902,15 @@
         "question__title": "Rearrange Products Table",
         "question__title_slug": "rearrange-products-table",
         "question__hide": false,
-        "total_acs": 157155,
-        "total_submitted": 183673,
+        "total_acs": 228428,
+        "total_submitted": 266772,
         "frontend_question_id": 1795,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -3159,13 +3925,15 @@
         "question__title": "Primary Department for Each Employee",
         "question__title_slug": "primary-department-for-each-employee",
         "question__hide": false,
-        "total_acs": 222475,
-        "total_submitted": 315904,
+        "total_acs": 430876,
+        "total_submitted": 566454,
         "frontend_question_id": 1789,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -3180,13 +3948,15 @@
         "question__title": "Grand Slam Titles",
         "question__title_slug": "grand-slam-titles",
         "question__hide": false,
-        "total_acs": 29945,
-        "total_submitted": 36002,
+        "total_acs": 35725,
+        "total_submitted": 43185,
         "frontend_question_id": 1783,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3201,13 +3971,15 @@
         "question__title": "Product's Price for Each Store",
         "question__title_slug": "products-price-for-each-store",
         "question__hide": false,
-        "total_acs": 22675,
-        "total_submitted": 27485,
+        "total_acs": 25587,
+        "total_submitted": 31167,
         "frontend_question_id": 1777,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3222,13 +3994,15 @@
         "question__title": "Find the Subtasks That Did Not Execute",
         "question__title_slug": "find-the-subtasks-that-did-not-execute",
         "question__hide": false,
-        "total_acs": 16260,
-        "total_submitted": 20844,
+        "total_acs": 20758,
+        "total_submitted": 26537,
         "frontend_question_id": 1767,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3243,13 +4017,15 @@
         "question__title": "Recyclable and Low Fat Products",
         "question__title_slug": "recyclable-and-low-fat-products",
         "question__hide": false,
-        "total_acs": 1737365,
-        "total_submitted": 1944215,
+        "total_acs": 2713561,
+        "total_submitted": 3061172,
         "frontend_question_id": 1757,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -3264,13 +4040,15 @@
         "question__title": "Leetflex Banned Accounts",
         "question__title_slug": "leetflex-banned-accounts",
         "question__hide": false,
-        "total_acs": 26346,
-        "total_submitted": 42197,
+        "total_acs": 31953,
+        "total_submitted": 51934,
         "frontend_question_id": 1747,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3285,13 +4063,15 @@
         "question__title": "Find Total Time Spent by Each Employee",
         "question__title_slug": "find-total-time-spent-by-each-employee",
         "question__hide": false,
-        "total_acs": 168207,
-        "total_submitted": 193536,
+        "total_acs": 258568,
+        "total_submitted": 298830,
         "frontend_question_id": 1741,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -3306,13 +4086,15 @@
         "question__title": "The Number of Employees Which Report to Each Employee",
         "question__title_slug": "the-number-of-employees-which-report-to-each-employee",
         "question__hide": false,
-        "total_acs": 243605,
-        "total_submitted": 471786,
+        "total_acs": 456891,
+        "total_submitted": 840252,
         "frontend_question_id": 1731,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -3327,13 +4109,15 @@
         "question__title": "Find Followers Count",
         "question__title_slug": "find-followers-count",
         "question__hide": false,
-        "total_acs": 318657,
-        "total_submitted": 458600,
+        "total_acs": 562160,
+        "total_submitted": 805729,
         "frontend_question_id": 1729,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -3348,13 +4132,15 @@
         "question__title": "Count Apples and Oranges",
         "question__title_slug": "count-apples-and-oranges",
         "question__hide": false,
-        "total_acs": 17264,
-        "total_submitted": 22750,
+        "total_acs": 19896,
+        "total_submitted": 26276,
         "frontend_question_id": 1715,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3369,13 +4155,15 @@
         "question__title": "Biggest Window Between Visits",
         "question__title_slug": "biggest-window-between-visits",
         "question__hide": false,
-        "total_acs": 28169,
-        "total_submitted": 40087,
+        "total_acs": 34645,
+        "total_submitted": 49783,
         "frontend_question_id": 1709,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3390,13 +4178,15 @@
         "question__title": "Number of Calls Between Two Persons",
         "question__title_slug": "number-of-calls-between-two-persons",
         "question__hide": false,
-        "total_acs": 48035,
-        "total_submitted": 59336,
+        "total_acs": 54990,
+        "total_submitted": 68181,
         "frontend_question_id": 1699,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3411,13 +4201,15 @@
         "question__title": "Daily Leads and Partners",
         "question__title_slug": "daily-leads-and-partners",
         "question__hide": false,
-        "total_acs": 155971,
-        "total_submitted": 180119,
+        "total_acs": 245466,
+        "total_submitted": 281716,
         "frontend_question_id": 1693,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -3432,13 +4224,15 @@
         "question__title": "Invalid Tweets",
         "question__title_slug": "invalid-tweets",
         "question__hide": false,
-        "total_acs": 966562,
-        "total_submitted": 1128625,
+        "total_acs": 1664847,
+        "total_submitted": 1951563,
         "frontend_question_id": 1683,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -3453,13 +4247,15 @@
         "question__title": "Product's Worth Over Invoices",
         "question__title_slug": "products-worth-over-invoices",
         "question__hide": false,
-        "total_acs": 18709,
-        "total_submitted": 48679,
+        "total_acs": 21035,
+        "total_submitted": 54349,
         "frontend_question_id": 1677,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3474,13 +4270,15 @@
         "question__title": "Fix Names in a Table",
         "question__title_slug": "fix-names-in-a-table",
         "question__hide": false,
-        "total_acs": 327728,
-        "total_submitted": 536496,
+        "total_acs": 530566,
+        "total_submitted": 870428,
         "frontend_question_id": 1667,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -3495,13 +4293,15 @@
         "question__title": "Average Time of Process per Machine",
         "question__title_slug": "average-time-of-process-per-machine",
         "question__hide": false,
-        "total_acs": 509363,
-        "total_submitted": 739500,
+        "total_acs": 926387,
+        "total_submitted": 1379408,
         "frontend_question_id": 1661,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -3516,13 +4316,15 @@
         "question__title": "Hopper Company Queries III",
         "question__title_slug": "hopper-company-queries-iii",
         "question__hide": false,
-        "total_acs": 7707,
-        "total_submitted": 11707,
+        "total_acs": 9198,
+        "total_submitted": 14149,
         "frontend_question_id": 1651,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3537,13 +4339,15 @@
         "question__title": "Hopper Company Queries II",
         "question__title_slug": "hopper-company-queries-ii",
         "question__hide": false,
-        "total_acs": 7498,
-        "total_submitted": 18994,
+        "total_acs": 9021,
+        "total_submitted": 22576,
         "frontend_question_id": 1645,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3558,13 +4362,15 @@
         "question__title": "Hopper Company Queries I",
         "question__title_slug": "hopper-company-queries-i",
         "question__hide": false,
-        "total_acs": 9736,
-        "total_submitted": 20208,
+        "total_acs": 11834,
+        "total_submitted": 24667,
         "frontend_question_id": 1635,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3579,13 +4385,15 @@
         "question__title": "Percentage of Users Attended a Contest",
         "question__title_slug": "percentage-of-users-attended-a-contest",
         "question__hide": false,
-        "total_acs": 344214,
-        "total_submitted": 589609,
+        "total_acs": 645136,
+        "total_submitted": 1044408,
         "frontend_question_id": 1633,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -3600,13 +4408,15 @@
         "question__title": "All Valid Triplets That Can Represent a Country",
         "question__title_slug": "all-valid-triplets-that-can-represent-a-country",
         "question__hide": false,
-        "total_acs": 21459,
-        "total_submitted": 26507,
+        "total_acs": 23944,
+        "total_submitted": 29624,
         "frontend_question_id": 1623,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3621,13 +4431,15 @@
         "question__title": "Find the Missing IDs",
         "question__title_slug": "find-the-missing-ids",
         "question__hide": false,
-        "total_acs": 20995,
-        "total_submitted": 28723,
+        "total_acs": 24120,
+        "total_submitted": 33094,
         "frontend_question_id": 1613,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3642,13 +4454,15 @@
         "question__title": "Sellers With No Sales",
         "question__title_slug": "sellers-with-no-sales",
         "question__hide": false,
-        "total_acs": 39805,
-        "total_submitted": 73104,
+        "total_acs": 47356,
+        "total_submitted": 87160,
         "frontend_question_id": 1607,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3663,13 +4477,15 @@
         "question__title": "The Most Frequently Ordered Products for Each Customer",
         "question__title_slug": "the-most-frequently-ordered-products-for-each-customer",
         "question__hide": false,
-        "total_acs": 39514,
-        "total_submitted": 50630,
+        "total_acs": 47462,
+        "total_submitted": 61114,
         "frontend_question_id": 1596,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3684,13 +4500,15 @@
         "question__title": "Bank Account Summary II",
         "question__title_slug": "bank-account-summary-ii",
         "question__hide": false,
-        "total_acs": 126372,
-        "total_submitted": 151460,
+        "total_acs": 198333,
+        "total_submitted": 238327,
         "frontend_question_id": 1587,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -3705,13 +4523,15 @@
         "question__title": "Customer Who Visited but Did Not Make Any Transactions",
         "question__title_slug": "customer-who-visited-but-did-not-make-any-transactions",
         "question__hide": false,
-        "total_acs": 777481,
-        "total_submitted": 1152201,
+        "total_acs": 1348551,
+        "total_submitted": 1952815,
         "frontend_question_id": 1581,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -3726,13 +4546,15 @@
         "question__title": "Warehouse Manager",
         "question__title_slug": "warehouse-manager",
         "question__hide": false,
-        "total_acs": 47240,
-        "total_submitted": 53995,
+        "total_acs": 53374,
+        "total_submitted": 61261,
         "frontend_question_id": 1571,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3747,13 +4569,15 @@
         "question__title": "Unique Orders and Customers Per Month",
         "question__title_slug": "unique-orders-and-customers-per-month",
         "question__hide": false,
-        "total_acs": 23895,
-        "total_submitted": 29055,
+        "total_acs": 26705,
+        "total_submitted": 32619,
         "frontend_question_id": 1565,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3768,13 +4592,15 @@
         "question__title": "Bank Account Summary",
         "question__title_slug": "bank-account-summary",
         "question__hide": false,
-        "total_acs": 20254,
-        "total_submitted": 39115,
+        "total_acs": 23606,
+        "total_submitted": 45020,
         "frontend_question_id": 1555,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3789,13 +4615,15 @@
         "question__title": "The Most Recent Orders for Each Product",
         "question__title_slug": "the-most-recent-orders-for-each-product",
         "question__hide": false,
-        "total_acs": 34329,
-        "total_submitted": 53001,
+        "total_acs": 40367,
+        "total_submitted": 62106,
         "frontend_question_id": 1549,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3810,13 +4638,15 @@
         "question__title": "Fix Product Name Format",
         "question__title_slug": "fix-product-name-format",
         "question__hide": false,
-        "total_acs": 22156,
-        "total_submitted": 37549,
+        "total_acs": 24568,
+        "total_submitted": 41786,
         "frontend_question_id": 1543,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3831,13 +4661,15 @@
         "question__title": "The Most Recent Three Orders",
         "question__title_slug": "the-most-recent-three-orders",
         "question__hide": false,
-        "total_acs": 34407,
-        "total_submitted": 49957,
+        "total_acs": 40643,
+        "total_submitted": 58666,
         "frontend_question_id": 1532,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3852,13 +4684,15 @@
         "question__title": "Patients With a Condition",
         "question__title_slug": "patients-with-a-condition",
         "question__hide": false,
-        "total_acs": 317320,
-        "total_submitted": 803766,
+        "total_acs": 521964,
+        "total_submitted": 1316973,
         "frontend_question_id": 1527,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -3873,13 +4707,15 @@
         "question__title": "Find Users With Valid E-Mails",
         "question__title_slug": "find-users-with-valid-e-mails",
         "question__hide": false,
-        "total_acs": 193884,
-        "total_submitted": 438371,
+        "total_acs": 347157,
+        "total_submitted": 985620,
         "frontend_question_id": 1517,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -3894,13 +4730,15 @@
         "question__title": "Customer Order Frequency",
         "question__title_slug": "customer-order-frequency",
         "question__hide": false,
-        "total_acs": 47839,
-        "total_submitted": 71399,
+        "total_acs": 54496,
+        "total_submitted": 82367,
         "frontend_question_id": 1511,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3915,13 +4753,15 @@
         "question__title": "Countries You Can Safely Invest In",
         "question__title_slug": "countries-you-can-safely-invest-in",
         "question__hide": false,
-        "total_acs": 44437,
-        "total_submitted": 88184,
+        "total_acs": 51138,
+        "total_submitted": 100509,
         "frontend_question_id": 1501,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3936,13 +4776,15 @@
         "question__title": "Friendly Movies Streamed Last Month",
         "question__title_slug": "friendly-movies-streamed-last-month",
         "question__hide": false,
-        "total_acs": 36254,
-        "total_submitted": 73956,
+        "total_acs": 41779,
+        "total_submitted": 85460,
         "frontend_question_id": 1495,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3957,13 +4799,15 @@
         "question__title": "Group Sold Products By The Date",
         "question__title_slug": "group-sold-products-by-the-date",
         "question__hide": false,
-        "total_acs": 295778,
-        "total_submitted": 380997,
+        "total_acs": 475921,
+        "total_submitted": 605794,
         "frontend_question_id": 1484,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -3978,13 +4822,15 @@
         "question__title": "Sales by Day of the Week",
         "question__title_slug": "sales-by-day-of-the-week",
         "question__hide": false,
-        "total_acs": 19509,
-        "total_submitted": 25241,
+        "total_acs": 22070,
+        "total_submitted": 28975,
         "frontend_question_id": 1479,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -3999,13 +4845,15 @@
         "question__title": "Calculate Salaries",
         "question__title_slug": "calculate-salaries",
         "question__hide": false,
-        "total_acs": 26884,
-        "total_submitted": 34386,
+        "total_acs": 29916,
+        "total_submitted": 38788,
         "frontend_question_id": 1468,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4020,13 +4868,15 @@
         "question__title": "Rectangles Area",
         "question__title_slug": "rectangles-area",
         "question__hide": false,
-        "total_acs": 18689,
-        "total_submitted": 27232,
+        "total_acs": 20609,
+        "total_submitted": 29976,
         "frontend_question_id": 1459,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4041,13 +4891,15 @@
         "question__title": "Active Users",
         "question__title_slug": "active-users",
         "question__hide": false,
-        "total_acs": 42997,
-        "total_submitted": 117378,
+        "total_acs": 48977,
+        "total_submitted": 133939,
         "frontend_question_id": 1454,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4062,13 +4914,15 @@
         "question__title": "Apples & Oranges",
         "question__title_slug": "apples-oranges",
         "question__hide": false,
-        "total_acs": 59802,
-        "total_submitted": 69514,
+        "total_acs": 67771,
+        "total_submitted": 78816,
         "frontend_question_id": 1445,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4083,13 +4937,15 @@
         "question__title": "Evaluate Boolean Expression",
         "question__title_slug": "evaluate-boolean-expression",
         "question__hide": false,
-        "total_acs": 34101,
-        "total_submitted": 47176,
+        "total_acs": 40159,
+        "total_submitted": 56114,
         "frontend_question_id": 1440,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4104,13 +4960,15 @@
         "question__title": "Create a Session Bar Chart",
         "question__title_slug": "create-a-session-bar-chart",
         "question__hide": false,
-        "total_acs": 25047,
-        "total_submitted": 33417,
+        "total_acs": 28020,
+        "total_submitted": 37729,
         "frontend_question_id": 1435,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4125,13 +4983,15 @@
         "question__title": "NPV Queries",
         "question__title_slug": "npv-queries",
         "question__hide": false,
-        "total_acs": 29146,
-        "total_submitted": 35125,
+        "total_acs": 32345,
+        "total_submitted": 39043,
         "frontend_question_id": 1421,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4146,13 +5006,15 @@
         "question__title": "Find the Quiet Students in All Exams",
         "question__title_slug": "find-the-quiet-students-in-all-exams",
         "question__hide": false,
-        "total_acs": 31095,
-        "total_submitted": 53070,
+        "total_acs": 36754,
+        "total_submitted": 63397,
         "frontend_question_id": 1412,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4167,13 +5029,15 @@
         "question__title": "Top Travellers",
         "question__title_slug": "top-travellers",
         "question__hide": false,
-        "total_acs": 156675,
-        "total_submitted": 274060,
+        "total_acs": 246755,
+        "total_submitted": 422753,
         "frontend_question_id": 1407,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -4188,13 +5052,15 @@
         "question__title": "Customers Who Bought Products A and B but Not C",
         "question__title_slug": "customers-who-bought-products-a-and-b-but-not-c",
         "question__hide": false,
-        "total_acs": 60922,
-        "total_submitted": 84510,
+        "total_acs": 71092,
+        "total_submitted": 100173,
         "frontend_question_id": 1398,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4209,13 +5075,15 @@
         "question__title": "Capital Gain/Loss",
         "question__title_slug": "capital-gainloss",
         "question__hide": false,
-        "total_acs": 132683,
-        "total_submitted": 155963,
+        "total_acs": 194043,
+        "total_submitted": 228788,
         "frontend_question_id": 1393,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -4230,13 +5098,15 @@
         "question__title": "Total Sales Amount by Year",
         "question__title_slug": "total-sales-amount-by-year",
         "question__hide": false,
-        "total_acs": 18342,
-        "total_submitted": 29852,
+        "total_acs": 20579,
+        "total_submitted": 33595,
         "frontend_question_id": 1384,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4251,13 +5121,15 @@
         "question__title": "Replace Employee ID With The Unique Identifier",
         "question__title_slug": "replace-employee-id-with-the-unique-identifier",
         "question__hide": false,
-        "total_acs": 887264,
-        "total_submitted": 1061375,
+        "total_acs": 1549359,
+        "total_submitted": 1845111,
         "frontend_question_id": 1378,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -4272,13 +5144,15 @@
         "question__title": "Get the Second Most Recent Activity",
         "question__title_slug": "get-the-second-most-recent-activity",
         "question__hide": false,
-        "total_acs": 23761,
-        "total_submitted": 35195,
+        "total_acs": 27307,
+        "total_submitted": 40595,
         "frontend_question_id": 1369,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4293,13 +5167,15 @@
         "question__title": "Number of Trusted Contacts of a Customer",
         "question__title_slug": "number-of-trusted-contacts-of-a-customer",
         "question__hide": false,
-        "total_acs": 22284,
-        "total_submitted": 29639,
+        "total_acs": 25809,
+        "total_submitted": 34598,
         "frontend_question_id": 1364,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4314,13 +5190,15 @@
         "question__title": "Activity Participants",
         "question__title_slug": "activity-participants",
         "question__hide": false,
-        "total_acs": 32341,
-        "total_submitted": 44668,
+        "total_acs": 36486,
+        "total_submitted": 50660,
         "frontend_question_id": 1355,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4335,13 +5213,15 @@
         "question__title": "Students With Invalid Departments",
         "question__title_slug": "students-with-invalid-departments",
         "question__hide": false,
-        "total_acs": 61550,
-        "total_submitted": 68479,
+        "total_acs": 68313,
+        "total_submitted": 76181,
         "frontend_question_id": 1350,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4356,13 +5236,15 @@
         "question__title": "Movie Rating",
         "question__title_slug": "movie-rating",
         "question__hide": false,
-        "total_acs": 178928,
-        "total_submitted": 433687,
+        "total_acs": 360531,
+        "total_submitted": 799615,
         "frontend_question_id": 1341,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -4377,13 +5259,15 @@
         "question__title": "Number of Transactions per Visit",
         "question__title_slug": "number-of-transactions-per-visit",
         "question__hide": false,
-        "total_acs": 14066,
-        "total_submitted": 29245,
+        "total_acs": 16424,
+        "total_submitted": 34201,
         "frontend_question_id": 1336,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4398,13 +5282,15 @@
         "question__title": "List the Products Ordered in a Period",
         "question__title_slug": "list-the-products-ordered-in-a-period",
         "question__hide": false,
-        "total_acs": 199714,
-        "total_submitted": 278019,
+        "total_acs": 385824,
+        "total_submitted": 532089,
         "frontend_question_id": 1327,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -4419,13 +5305,15 @@
         "question__title": "Ads Performance",
         "question__title_slug": "ads-performance",
         "question__hide": false,
-        "total_acs": 47672,
-        "total_submitted": 80315,
+        "total_acs": 54618,
+        "total_submitted": 93498,
         "frontend_question_id": 1322,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4440,13 +5328,15 @@
         "question__title": "Restaurant Growth",
         "question__title_slug": "restaurant-growth",
         "question__hide": false,
-        "total_acs": 162610,
-        "total_submitted": 291320,
+        "total_acs": 315026,
+        "total_submitted": 520013,
         "frontend_question_id": 1321,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -4461,13 +5351,15 @@
         "question__title": "Running Total for Different Genders",
         "question__title_slug": "running-total-for-different-genders",
         "question__hide": false,
-        "total_acs": 43864,
-        "total_submitted": 50788,
+        "total_acs": 48548,
+        "total_submitted": 56434,
         "frontend_question_id": 1308,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4482,13 +5374,15 @@
         "question__title": "Find the Team Size",
         "question__title_slug": "find-the-team-size",
         "question__hide": false,
-        "total_acs": 75954,
-        "total_submitted": 84718,
+        "total_acs": 83419,
+        "total_submitted": 93296,
         "frontend_question_id": 1303,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4503,13 +5397,15 @@
         "question__title": "Weather Type in Each Country",
         "question__title_slug": "weather-type-in-each-country",
         "question__hide": false,
-        "total_acs": 42617,
-        "total_submitted": 63637,
+        "total_acs": 46755,
+        "total_submitted": 69592,
         "frontend_question_id": 1294,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4524,13 +5420,15 @@
         "question__title": "Find the Start and End Number of Continuous Ranges",
         "question__title_slug": "find-the-start-and-end-number-of-continuous-ranges",
         "question__hide": false,
-        "total_acs": 44403,
-        "total_submitted": 54156,
+        "total_acs": 51672,
+        "total_submitted": 63200,
         "frontend_question_id": 1285,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4545,13 +5443,15 @@
         "question__title": "Students and Examinations",
         "question__title_slug": "students-and-examinations",
         "question__hide": false,
-        "total_acs": 472648,
-        "total_submitted": 783522,
+        "total_acs": 898373,
+        "total_submitted": 1439812,
         "frontend_question_id": 1280,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -4566,13 +5466,15 @@
         "question__title": "All People Report to the Given Manager",
         "question__title_slug": "all-people-report-to-the-given-manager",
         "question__hide": false,
-        "total_acs": 61109,
-        "total_submitted": 72332,
+        "total_acs": 68855,
+        "total_submitted": 82222,
         "frontend_question_id": 1270,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4587,13 +5489,15 @@
         "question__title": "Page Recommendations",
         "question__title_slug": "page-recommendations",
         "question__hide": false,
-        "total_acs": 48451,
-        "total_submitted": 74092,
+        "total_acs": 56107,
+        "total_submitted": 85746,
         "frontend_question_id": 1264,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4608,13 +5512,15 @@
         "question__title": "Average Selling Price",
         "question__title_slug": "average-selling-price",
         "question__hide": false,
-        "total_acs": 424067,
-        "total_submitted": 1148478,
+        "total_acs": 770580,
+        "total_submitted": 2019714,
         "frontend_question_id": 1251,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -4629,13 +5535,15 @@
         "question__title": "Number of Comments per Post",
         "question__title_slug": "number-of-comments-per-post",
         "question__hide": false,
-        "total_acs": 38263,
-        "total_submitted": 57963,
+        "total_acs": 42136,
+        "total_submitted": 64322,
         "frontend_question_id": 1241,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4650,13 +5558,15 @@
         "question__title": "Report Contiguous Dates",
         "question__title_slug": "report-contiguous-dates",
         "question__hide": false,
-        "total_acs": 27996,
-        "total_submitted": 48822,
+        "total_acs": 34735,
+        "total_submitted": 60865,
         "frontend_question_id": 1225,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4671,13 +5581,15 @@
         "question__title": "Team Scores in Football Tournament",
         "question__title_slug": "team-scores-in-football-tournament",
         "question__hide": false,
-        "total_acs": 45607,
-        "total_submitted": 81723,
+        "total_acs": 53866,
+        "total_submitted": 96672,
         "frontend_question_id": 1212,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4692,13 +5604,15 @@
         "question__title": "Queries Quality and Percentage",
         "question__title_slug": "queries-quality-and-percentage",
         "question__hide": false,
-        "total_acs": 330876,
-        "total_submitted": 711023,
+        "total_acs": 627501,
+        "total_submitted": 1123654,
         "frontend_question_id": 1211,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -4713,13 +5627,15 @@
         "question__title": "Monthly Transactions II",
         "question__title_slug": "monthly-transactions-ii",
         "question__hide": false,
-        "total_acs": 25572,
-        "total_submitted": 60891,
+        "total_acs": 29476,
+        "total_submitted": 70107,
         "frontend_question_id": 1205,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4734,13 +5650,15 @@
         "question__title": "Last Person to Fit in the Bus",
         "question__title_slug": "last-person-to-fit-in-the-bus",
         "question__hide": false,
-        "total_acs": 217362,
-        "total_submitted": 318658,
+        "total_acs": 411700,
+        "total_submitted": 584250,
         "frontend_question_id": 1204,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -4755,13 +5673,15 @@
         "question__title": "Tournament Winners",
         "question__title_slug": "tournament-winners",
         "question__hide": false,
-        "total_acs": 22736,
-        "total_submitted": 45771,
+        "total_acs": 25875,
+        "total_submitted": 51420,
         "frontend_question_id": 1194,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4776,13 +5696,15 @@
         "question__title": "Monthly Transactions I",
         "question__title_slug": "monthly-transactions-i",
         "question__hide": false,
-        "total_acs": 333881,
-        "total_submitted": 572407,
+        "total_acs": 654159,
+        "total_submitted": 1083926,
         "frontend_question_id": 1193,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -4797,13 +5719,15 @@
         "question__title": "Reformat Department Table",
         "question__title_slug": "reformat-department-table",
         "question__hide": false,
-        "total_acs": 137865,
-        "total_submitted": 179572,
+        "total_acs": 215176,
+        "total_submitted": 280313,
         "frontend_question_id": 1179,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -4818,13 +5742,15 @@
         "question__title": "Immediate Food Delivery II",
         "question__title_slug": "immediate-food-delivery-ii",
         "question__hide": false,
-        "total_acs": 287537,
-        "total_submitted": 534089,
+        "total_acs": 543301,
+        "total_submitted": 943037,
         "frontend_question_id": 1174,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -4839,13 +5765,15 @@
         "question__title": "Immediate Food Delivery I",
         "question__title_slug": "immediate-food-delivery-i",
         "question__hide": false,
-        "total_acs": 83397,
-        "total_submitted": 103140,
+        "total_acs": 94751,
+        "total_submitted": 117598,
         "frontend_question_id": 1173,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4860,13 +5788,15 @@
         "question__title": "Product Price at a Given Date",
         "question__title_slug": "product-price-at-a-given-date",
         "question__hide": false,
-        "total_acs": 219809,
-        "total_submitted": 384502,
+        "total_acs": 409907,
+        "total_submitted": 693248,
         "frontend_question_id": 1164,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -4881,13 +5811,15 @@
         "question__title": "Market Analysis II",
         "question__title_slug": "market-analysis-ii",
         "question__hide": false,
-        "total_acs": 21099,
-        "total_submitted": 36561,
+        "total_acs": 25192,
+        "total_submitted": 43517,
         "frontend_question_id": 1159,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4902,13 +5834,15 @@
         "question__title": "Market Analysis I",
         "question__title_slug": "market-analysis-i",
         "question__hide": false,
-        "total_acs": 125630,
-        "total_submitted": 219669,
+        "total_acs": 201663,
+        "total_submitted": 345010,
         "frontend_question_id": 1158,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -4923,13 +5857,15 @@
         "question__title": "Article Views II",
         "question__title_slug": "article-views-ii",
         "question__hide": false,
-        "total_acs": 40811,
-        "total_submitted": 86449,
+        "total_acs": 45758,
+        "total_submitted": 96689,
         "frontend_question_id": 1149,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4944,13 +5880,15 @@
         "question__title": "Article Views I",
         "question__title_slug": "article-views-i",
         "question__hide": false,
-        "total_acs": 1116374,
-        "total_submitted": 1446958,
+        "total_acs": 1886344,
+        "total_submitted": 2450275,
         "frontend_question_id": 1148,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -4965,13 +5903,15 @@
         "question__title": "User Activity for the Past 30 Days II",
         "question__title_slug": "user-activity-for-the-past-30-days-ii",
         "question__hide": false,
-        "total_acs": 45764,
-        "total_submitted": 128113,
+        "total_acs": 50489,
+        "total_submitted": 141636,
         "frontend_question_id": 1142,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -4986,13 +5926,15 @@
         "question__title": "User Activity for the Past 30 Days I",
         "question__title_slug": "user-activity-for-the-past-30-days-i",
         "question__hide": false,
-        "total_acs": 358946,
-        "total_submitted": 727568,
+        "total_acs": 663806,
+        "total_submitted": 1273081,
         "frontend_question_id": 1141,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -5007,13 +5949,15 @@
         "question__title": "Reported Posts II",
         "question__title_slug": "reported-posts-ii",
         "question__hide": false,
-        "total_acs": 41070,
-        "total_submitted": 127246,
+        "total_acs": 46081,
+        "total_submitted": 143865,
         "frontend_question_id": 1132,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -5028,13 +5972,15 @@
         "question__title": "User Purchase Platform",
         "question__title_slug": "user-purchase-platform",
         "question__hide": false,
-        "total_acs": 17437,
-        "total_submitted": 37034,
+        "total_acs": 20685,
+        "total_submitted": 44726,
         "frontend_question_id": 1127,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -5049,13 +5995,15 @@
         "question__title": "Active Businesses",
         "question__title_slug": "active-businesses",
         "question__hide": false,
-        "total_acs": 48774,
-        "total_submitted": 74064,
+        "total_acs": 54129,
+        "total_submitted": 81959,
         "frontend_question_id": 1126,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -5070,13 +6018,15 @@
         "question__title": "Reported Posts",
         "question__title_slug": "reported-posts",
         "question__hide": false,
-        "total_acs": 50376,
-        "total_submitted": 77386,
+        "total_acs": 55316,
+        "total_submitted": 85335,
         "frontend_question_id": 1113,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -5091,13 +6041,15 @@
         "question__title": "Highest Grade For Each Student",
         "question__title_slug": "highest-grade-for-each-student",
         "question__hide": false,
-        "total_acs": 69983,
-        "total_submitted": 98503,
+        "total_acs": 81103,
+        "total_submitted": 113949,
         "frontend_question_id": 1112,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -5112,13 +6064,15 @@
         "question__title": "New Users Daily Count",
         "question__title_slug": "new-users-daily-count",
         "question__hide": false,
-        "total_acs": 40078,
-        "total_submitted": 89270,
+        "total_acs": 46361,
+        "total_submitted": 104828,
         "frontend_question_id": 1107,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -5133,13 +6087,15 @@
         "question__title": "Unpopular Books",
         "question__title_slug": "unpopular-books",
         "question__hide": false,
-        "total_acs": 43741,
-        "total_submitted": 100982,
+        "total_acs": 49954,
+        "total_submitted": 114976,
         "frontend_question_id": 1098,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -5154,13 +6110,15 @@
         "question__title": "Game Play Analysis V",
         "question__title_slug": "game-play-analysis-v",
         "question__hide": false,
-        "total_acs": 26026,
-        "total_submitted": 51233,
+        "total_acs": 30309,
+        "total_submitted": 60221,
         "frontend_question_id": 1097,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -5175,13 +6133,15 @@
         "question__title": "Game Play Analysis IV",
         "question__title_slug": "game-play-analysis-iv",
         "question__hide": false,
-        "total_acs": 290152,
-        "total_submitted": 743649,
+        "total_acs": 557296,
+        "total_submitted": 1291528,
         "frontend_question_id": 550,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -5196,13 +6156,15 @@
         "question__title": "Game Play Analysis III",
         "question__title_slug": "game-play-analysis-iii",
         "question__hide": false,
-        "total_acs": 85575,
-        "total_submitted": 105458,
+        "total_acs": 99694,
+        "total_submitted": 122619,
         "frontend_question_id": 534,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -5217,13 +6179,15 @@
         "question__title": "Game Play Analysis II",
         "question__title_slug": "game-play-analysis-ii",
         "question__hide": false,
-        "total_acs": 95731,
-        "total_submitted": 178179,
+        "total_acs": 111122,
+        "total_submitted": 202223,
         "frontend_question_id": 512,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -5238,13 +6202,15 @@
         "question__title": "Game Play Analysis I",
         "question__title_slug": "game-play-analysis-i",
         "question__hide": false,
-        "total_acs": 352454,
-        "total_submitted": 466764,
+        "total_acs": 637653,
+        "total_submitted": 828286,
         "frontend_question_id": 511,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -5259,13 +6225,15 @@
         "question__title": "Sales Analysis III",
         "question__title_slug": "sales-analysis-iii",
         "question__hide": false,
-        "total_acs": 164327,
-        "total_submitted": 352151,
+        "total_acs": 270086,
+        "total_submitted": 551234,
         "frontend_question_id": 1084,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -5280,13 +6248,15 @@
         "question__title": "Sales Analysis II",
         "question__title_slug": "sales-analysis-ii",
         "question__hide": false,
-        "total_acs": 62532,
-        "total_submitted": 125376,
+        "total_acs": 68449,
+        "total_submitted": 136308,
         "frontend_question_id": 1083,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -5301,13 +6271,15 @@
         "question__title": "Sales Analysis I",
         "question__title_slug": "sales-analysis-i",
         "question__hide": false,
-        "total_acs": 63388,
-        "total_submitted": 84923,
+        "total_acs": 69652,
+        "total_submitted": 93004,
         "frontend_question_id": 1082,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -5322,13 +6294,15 @@
         "question__title": "Project Employees III",
         "question__title_slug": "project-employees-iii",
         "question__hide": false,
-        "total_acs": 65153,
-        "total_submitted": 84583,
+        "total_acs": 74632,
+        "total_submitted": 96618,
         "frontend_question_id": 1077,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -5343,13 +6317,15 @@
         "question__title": "Project Employees II",
         "question__title_slug": "project-employees-ii",
         "question__hide": false,
-        "total_acs": 62053,
-        "total_submitted": 123650,
+        "total_acs": 68194,
+        "total_submitted": 134886,
         "frontend_question_id": 1076,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -5364,13 +6340,15 @@
         "question__title": "Project Employees I",
         "question__title_slug": "project-employees-i",
         "question__hide": false,
-        "total_acs": 435519,
-        "total_submitted": 668396,
+        "total_acs": 813741,
+        "total_submitted": 1201471,
         "frontend_question_id": 1075,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -5385,13 +6363,15 @@
         "question__title": "Product Sales Analysis III",
         "question__title_slug": "product-sales-analysis-iii",
         "question__hide": false,
-        "total_acs": 279481,
-        "total_submitted": 634872,
+        "total_acs": 540880,
+        "total_submitted": 1149459,
         "frontend_question_id": 1070,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -5406,13 +6386,15 @@
         "question__title": "Product Sales Analysis II",
         "question__title_slug": "product-sales-analysis-ii",
         "question__hide": false,
-        "total_acs": 57859,
-        "total_submitted": 70498,
+        "total_acs": 63902,
+        "total_submitted": 77205,
         "frontend_question_id": 1069,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -5427,13 +6409,15 @@
         "question__title": "Product Sales Analysis I",
         "question__title_slug": "product-sales-analysis-i",
         "question__hide": false,
-        "total_acs": 886007,
-        "total_submitted": 1053381,
+        "total_acs": 1563428,
+        "total_submitted": 1808919,
         "frontend_question_id": 1068,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -5448,13 +6432,15 @@
         "question__title": "Actors and Directors Who Cooperated At Least Three Times",
         "question__title_slug": "actors-and-directors-who-cooperated-at-least-three-times",
         "question__hide": false,
-        "total_acs": 225051,
-        "total_submitted": 319348,
+        "total_acs": 374761,
+        "total_submitted": 521850,
         "frontend_question_id": 1050,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -5469,13 +6455,15 @@
         "question__title": "Customers Who Bought All Products",
         "question__title_slug": "customers-who-bought-all-products",
         "question__hide": false,
-        "total_acs": 305572,
-        "total_submitted": 485624,
+        "total_acs": 588382,
+        "total_submitted": 906312,
         "frontend_question_id": 1045,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -5487,16 +6475,18 @@
         "question__article__live": true,
         "question__article__slug": "swap-salary",
         "question__article__has_video_solution": false,
-        "question__title": "Swap Salary",
-        "question__title_slug": "swap-salary",
+        "question__title": "Swap Sex of Employees",
+        "question__title_slug": "swap-sex-of-employees",
         "question__hide": false,
-        "total_acs": 457207,
-        "total_submitted": 545308,
+        "total_acs": 611659,
+        "total_submitted": 718262,
         "frontend_question_id": 627,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -5511,13 +6501,15 @@
         "question__title": "Exchange Seats",
         "question__title_slug": "exchange-seats",
         "question__hide": false,
-        "total_acs": 319324,
-        "total_submitted": 442353,
+        "total_acs": 531891,
+        "total_submitted": 706276,
         "frontend_question_id": 626,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -5532,13 +6524,15 @@
         "question__title": "Not Boring Movies",
         "question__title_slug": "not-boring-movies",
         "question__hide": false,
-        "total_acs": 753120,
-        "total_submitted": 1006688,
+        "total_acs": 1307192,
+        "total_submitted": 1736509,
         "frontend_question_id": 620,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -5553,13 +6547,15 @@
         "question__title": "Biggest Single Number",
         "question__title_slug": "biggest-single-number",
         "question__hide": false,
-        "total_acs": 350646,
-        "total_submitted": 509975,
+        "total_acs": 675061,
+        "total_submitted": 928741,
         "frontend_question_id": 619,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -5574,13 +6570,15 @@
         "question__title": "Students Report By Geography",
         "question__title_slug": "students-report-by-geography",
         "question__hide": false,
-        "total_acs": 26471,
-        "total_submitted": 41583,
+        "total_acs": 30330,
+        "total_submitted": 47732,
         "frontend_question_id": 618,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -5595,13 +6593,15 @@
         "question__title": "Average Salary: Departments VS Company",
         "question__title_slug": "average-salary-departments-vs-company",
         "question__hide": false,
-        "total_acs": 39908,
-        "total_submitted": 70543,
+        "total_acs": 45114,
+        "total_submitted": 79630,
         "frontend_question_id": 615,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -5616,13 +6616,15 @@
         "question__title": "Second Degree Follower",
         "question__title_slug": "second-degree-follower",
         "question__hide": false,
-        "total_acs": 57782,
-        "total_submitted": 145526,
+        "total_acs": 65077,
+        "total_submitted": 158670,
         "frontend_question_id": 614,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -5637,13 +6639,15 @@
         "question__title": "Shortest Distance in a Line",
         "question__title_slug": "shortest-distance-in-a-line",
         "question__hide": false,
-        "total_acs": 78388,
-        "total_submitted": 98005,
+        "total_acs": 87161,
+        "total_submitted": 109463,
         "frontend_question_id": 613,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -5658,13 +6662,15 @@
         "question__title": "Shortest Distance in a Plane",
         "question__title_slug": "shortest-distance-in-a-plane",
         "question__hide": false,
-        "total_acs": 44662,
-        "total_submitted": 72896,
+        "total_acs": 50001,
+        "total_submitted": 82099,
         "frontend_question_id": 612,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -5679,13 +6685,15 @@
         "question__title": "Triangle Judgement",
         "question__title_slug": "triangle-judgement",
         "question__hide": false,
-        "total_acs": 303170,
-        "total_submitted": 413299,
+        "total_acs": 577568,
+        "total_submitted": 763643,
         "frontend_question_id": 610,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -5700,13 +6708,15 @@
         "question__title": "Tree Node",
         "question__title_slug": "tree-node",
         "question__hide": false,
-        "total_acs": 186526,
-        "total_submitted": 253429,
+        "total_acs": 296903,
+        "total_submitted": 385442,
         "frontend_question_id": 608,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -5721,13 +6731,15 @@
         "question__title": "Sales Person",
         "question__title_slug": "sales-person",
         "question__hide": false,
-        "total_acs": 267228,
-        "total_submitted": 405878,
+        "total_acs": 449849,
+        "total_submitted": 672970,
         "frontend_question_id": 607,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -5742,13 +6754,15 @@
         "question__title": "Consecutive Available Seats",
         "question__title_slug": "consecutive-available-seats",
         "question__hide": false,
-        "total_acs": 94606,
-        "total_submitted": 144542,
+        "total_acs": 105483,
+        "total_submitted": 162630,
         "frontend_question_id": 603,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -5763,13 +6777,15 @@
         "question__title": "Friend Requests II: Who Has the Most Friends",
         "question__title_slug": "friend-requests-ii-who-has-the-most-friends",
         "question__hide": false,
-        "total_acs": 219068,
-        "total_submitted": 363900,
+        "total_acs": 411945,
+        "total_submitted": 640320,
         "frontend_question_id": 602,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -5784,13 +6800,15 @@
         "question__title": "Human Traffic of Stadium",
         "question__title_slug": "human-traffic-of-stadium",
         "question__hide": false,
-        "total_acs": 124123,
-        "total_submitted": 250507,
+        "total_acs": 211128,
+        "total_submitted": 400411,
         "frontend_question_id": 601,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -5805,13 +6823,15 @@
         "question__title": "Friend Requests I: Overall Acceptance Rate",
         "question__title_slug": "friend-requests-i-overall-acceptance-rate",
         "question__hide": false,
-        "total_acs": 80677,
-        "total_submitted": 194424,
+        "total_acs": 88466,
+        "total_submitted": 215772,
         "frontend_question_id": 597,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -5823,16 +6843,18 @@
         "question__article__live": true,
         "question__article__slug": "classes-more-than-5-students",
         "question__article__has_video_solution": false,
-        "question__title": "Classes More Than 5 Students",
-        "question__title_slug": "classes-more-than-5-students",
+        "question__title": "Classes With at Least 5 Students",
+        "question__title_slug": "classes-with-at-least-5-students",
         "question__hide": false,
-        "total_acs": 592402,
-        "total_submitted": 990620,
+        "total_acs": 1038170,
+        "total_submitted": 1584568,
         "frontend_question_id": 596,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -5847,13 +6869,15 @@
         "question__title": "Big Countries",
         "question__title_slug": "big-countries",
         "question__hide": false,
-        "total_acs": 1741387,
-        "total_submitted": 2553224,
+        "total_acs": 2640918,
+        "total_submitted": 3824607,
         "frontend_question_id": 595,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -5868,13 +6892,15 @@
         "question__title": "Customer Placing the Largest Number of Orders",
         "question__title_slug": "customer-placing-the-largest-number-of-orders",
         "question__hide": false,
-        "total_acs": 327578,
-        "total_submitted": 507760,
+        "total_acs": 620430,
+        "total_submitted": 953262,
         "frontend_question_id": 586,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -5889,13 +6915,15 @@
         "question__title": "Investments in 2016",
         "question__title_slug": "investments-in-2016",
         "question__hide": false,
-        "total_acs": 190219,
-        "total_submitted": 382192,
+        "total_acs": 389086,
+        "total_submitted": 741392,
         "frontend_question_id": 585,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -5910,13 +6938,15 @@
         "question__title": "Find Customer Referee",
         "question__title_slug": "find-customer-referee",
         "question__hide": false,
-        "total_acs": 1471979,
-        "total_submitted": 2054973,
+        "total_acs": 2444868,
+        "total_submitted": 3311625,
         "frontend_question_id": 584,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -5931,13 +6961,15 @@
         "question__title": "Count Student Number in Departments",
         "question__title_slug": "count-student-number-in-departments",
         "question__hide": false,
-        "total_acs": 72568,
-        "total_submitted": 121707,
+        "total_acs": 80695,
+        "total_submitted": 134268,
         "frontend_question_id": 580,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -5952,13 +6984,15 @@
         "question__title": "Find Cumulative Salary of an Employee",
         "question__title_slug": "find-cumulative-salary-of-an-employee",
         "question__hide": false,
-        "total_acs": 39010,
-        "total_submitted": 80545,
+        "total_acs": 46011,
+        "total_submitted": 92570,
         "frontend_question_id": 579,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -5973,13 +7007,15 @@
         "question__title": "Get Highest Answer Rate Question",
         "question__title_slug": "get-highest-answer-rate-question",
         "question__hide": false,
-        "total_acs": 61916,
-        "total_submitted": 153887,
+        "total_acs": 71171,
+        "total_submitted": 178203,
         "frontend_question_id": 578,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -5994,13 +7030,15 @@
         "question__title": "Employee Bonus",
         "question__title_slug": "employee-bonus",
         "question__hide": false,
-        "total_acs": 673169,
-        "total_submitted": 873832,
+        "total_acs": 1289300,
+        "total_submitted": 1644325,
         "frontend_question_id": 577,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -6015,13 +7053,15 @@
         "question__title": "Winning Candidate",
         "question__title_slug": "winning-candidate",
         "question__hide": false,
-        "total_acs": 70406,
-        "total_submitted": 114058,
+        "total_acs": 80124,
+        "total_submitted": 127370,
         "frontend_question_id": 574,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -6036,13 +7076,15 @@
         "question__title": "Find Median Given Frequency of Numbers",
         "question__title_slug": "find-median-given-frequency-of-numbers",
         "question__hide": false,
-        "total_acs": 32145,
-        "total_submitted": 75609,
+        "total_acs": 37388,
+        "total_submitted": 88536,
         "frontend_question_id": 571,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -6057,13 +7099,15 @@
         "question__title": "Managers with at Least 5 Direct Reports",
         "question__title_slug": "managers-with-at-least-5-direct-reports",
         "question__hide": false,
-        "total_acs": 628665,
-        "total_submitted": 1280770,
+        "total_acs": 1144712,
+        "total_submitted": 2294532,
         "frontend_question_id": 570,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -6078,13 +7122,15 @@
         "question__title": "Median Employee Salary",
         "question__title_slug": "median-employee-salary",
         "question__hide": false,
-        "total_acs": 44944,
-        "total_submitted": 67911,
+        "total_acs": 53071,
+        "total_submitted": 80631,
         "frontend_question_id": 569,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": true,
       "is_favor": false,
       "frequency": 0,
@@ -6099,13 +7145,15 @@
         "question__title": "Trips and Users",
         "question__title_slug": "trips-and-users",
         "question__hide": false,
-        "total_acs": 219763,
-        "total_submitted": 593654,
+        "total_acs": 350764,
+        "total_submitted": 880969,
         "frontend_question_id": 262,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -6120,13 +7168,15 @@
         "question__title": "Rising Temperature",
         "question__title_slug": "rising-temperature",
         "question__hide": false,
-        "total_acs": 1022887,
-        "total_submitted": 2050487,
+        "total_acs": 1750717,
+        "total_submitted": 3327444,
         "frontend_question_id": 197,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -6141,13 +7191,15 @@
         "question__title": "Delete Duplicate Emails",
         "question__title_slug": "delete-duplicate-emails",
         "question__hide": false,
-        "total_acs": 682030,
-        "total_submitted": 1067288,
+        "total_acs": 1132969,
+        "total_submitted": 1683635,
         "frontend_question_id": 196,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -6162,13 +7214,15 @@
         "question__title": "Department Top Three Salaries",
         "question__title_slug": "department-top-three-salaries",
         "question__hide": false,
-        "total_acs": 455874,
-        "total_submitted": 800218,
+        "total_acs": 779001,
+        "total_submitted": 1246781,
         "frontend_question_id": 185,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 3 },
+      "difficulty": {
+        "level": 3
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -6183,13 +7237,15 @@
         "question__title": "Department Highest Salary",
         "question__title_slug": "department-highest-salary",
         "question__hide": false,
-        "total_acs": 466466,
-        "total_submitted": 863501,
+        "total_acs": 799147,
+        "total_submitted": 1327309,
         "frontend_question_id": 184,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -6204,13 +7260,15 @@
         "question__title": "Customers Who Never Order",
         "question__title_slug": "customers-who-never-order",
         "question__hide": false,
-        "total_acs": 961409,
-        "total_submitted": 1366294,
+        "total_acs": 1506247,
+        "total_submitted": 2071518,
         "frontend_question_id": 183,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -6225,13 +7283,15 @@
         "question__title": "Duplicate Emails",
         "question__title_slug": "duplicate-emails",
         "question__hide": false,
-        "total_acs": 807187,
-        "total_submitted": 1118621,
+        "total_acs": 1357905,
+        "total_submitted": 1817652,
         "frontend_question_id": 182,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -6246,13 +7306,15 @@
         "question__title": "Employees Earning More Than Their Managers",
         "question__title_slug": "employees-earning-more-than-their-managers",
         "question__hide": false,
-        "total_acs": 775154,
-        "total_submitted": 1089995,
+        "total_acs": 1383028,
+        "total_submitted": 1865354,
         "frontend_question_id": 181,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -6267,13 +7329,15 @@
         "question__title": "Consecutive Numbers",
         "question__title_slug": "consecutive-numbers",
         "question__hide": false,
-        "total_acs": 518312,
-        "total_submitted": 1139029,
+        "total_acs": 918193,
+        "total_submitted": 1838403,
         "frontend_question_id": 180,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -6288,13 +7352,15 @@
         "question__title": "Rank Scores",
         "question__title_slug": "rank-scores",
         "question__hide": false,
-        "total_acs": 470585,
-        "total_submitted": 727750,
+        "total_acs": 819691,
+        "total_submitted": 1181637,
         "frontend_question_id": 178,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -6309,13 +7375,15 @@
         "question__title": "Nth Highest Salary",
         "question__title_slug": "nth-highest-salary",
         "question__hide": false,
-        "total_acs": 468609,
-        "total_submitted": 1236493,
+        "total_acs": 790776,
+        "total_submitted": 1942843,
         "frontend_question_id": 177,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -6330,13 +7398,15 @@
         "question__title": "Second Highest Salary",
         "question__title_slug": "second-highest-salary",
         "question__hide": false,
-        "total_acs": 1085684,
-        "total_submitted": 2518770,
+        "total_acs": 1795393,
+        "total_submitted": 3662793,
         "frontend_question_id": 176,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 2 },
+      "difficulty": {
+        "level": 2
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -6351,13 +7421,15 @@
         "question__title": "Combine Two Tables",
         "question__title_slug": "combine-two-tables",
         "question__hide": false,
-        "total_acs": 1224583,
-        "total_submitted": 1576841,
+        "total_acs": 2141239,
+        "total_submitted": 2670061,
         "frontend_question_id": 175,
         "is_new_question": false
       },
       "status": null,
-      "difficulty": { "level": 1 },
+      "difficulty": {
+        "level": 1
+      },
       "paid_only": false,
       "is_favor": false,
       "frequency": 0,
@@ -6366,5 +7438,5 @@
   ],
   "frequency_high": 0,
   "frequency_mid": 0,
-  "category_slug": "database"
+  "category_slug": "DATABASE"
 }
